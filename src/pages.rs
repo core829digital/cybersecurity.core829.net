@@ -167,6 +167,24 @@ impl Pages {
     pub fn count(&self) -> usize {
         self.by_path.len()
     }
+
+    /// File per un hosting statico (es. Vercel con `cleanUrls`): "/" → index.html, "/servizi" → servizi.html,
+    /// la 404 in 404.html, più robots.txt e sitemap.xml. Stesso HTML servito dal binario.
+    pub fn static_files(&self) -> Vec<(String, &[u8])> {
+        let mut out: Vec<(String, &[u8])> = self
+            .by_path
+            .iter()
+            .map(|(path, page)| {
+                let file = if *path == "/" { "index.html".to_string() } else { format!("{}.html", path.trim_start_matches('/')) };
+                (file, page.raw())
+            })
+            .collect();
+        out.push(("404.html".into(), self.not_found.raw()));
+        out.push(("robots.txt".into(), self.robots.raw()));
+        out.push(("sitemap.xml".into(), self.sitemap.raw()));
+        out.sort_by(|a, b| a.0.cmp(&b.0));
+        out
+    }
 }
 
 /// Serve la pagina corrispondente al percorso, oppure la 404.

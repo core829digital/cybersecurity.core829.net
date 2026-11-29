@@ -42,6 +42,26 @@ docker run -d -p 8080:8080 -v core829-cyber-data:/data -e TRUST_PROXY=true core8
 
 Mettere davanti un reverse proxy con HTTPS (Caddy, Nginx o Cloudflare).
 
+## Pubblicazione su Vercel
+
+Vercel non esegue server sempre accesi né immagini Docker: il binario Rust, avviato come funzione, si fermava
+all'avvio (`FUNCTION_INVOCATION_FAILED`, errore 500) e in ogni caso non avrebbe potuto salvare le richieste
+(su Vercel il disco non è persistente). Per questo su Vercel il sito è pubblicato così:
+
+- **Pagine e asset**: file statici in `public/`, generati dagli stessi template con
+  `cargo run --release -- export public`. **Dopo ogni modifica a template, asset o testi va rieseguito e
+  `public/` va committato**, altrimenti online resta la versione precedente.
+- **Modulo**: `api/richieste.js` (funzione Node) valida come `src/requests.rs` e inoltra la richiesta a
+  `https://core829.net/api/contact` (variabile facoltativa `CRM_CONTACT_URL`), che la registra nel portale
+  con servizio «Cybersecurity» e avvisa il team.
+- `vercel.json`: nessuna build, cartella `public/`, URL senza `.html`, stessi header di sicurezza di `src/security.rs`.
+- `.vercelignore`: esclude il codice Rust, così Vercel non prova più a eseguirlo.
+
+Dominio: nel progetto Vercel aggiungere `cyber.core829.net`, poi nel DNS di core829.net un record
+`CNAME cyber → cname.vercel-dns.com` (o il valore che indica Vercel).
+
+Il server Rust con Docker resta valido per un hosting con server proprio.
+
 ## Pagine
 
 `/` · `/servizi` · `/metodo` · `/vulnerabilita` · `/report` · `/prezzi` · `/conformita` · `/faq` · `/chi-siamo` · `/contatti` · `/privacy` (+ 404, `sitemap.xml`, `robots.txt`).

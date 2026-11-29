@@ -117,6 +117,13 @@ pub fn bundle_sizes() -> (usize, usize) {
     (len("css/core829.css"), len("js/core829.js"))
 }
 
+/// Tutti gli asset (percorso relativo a `assets/`, contenuto), per l'esportazione statica.
+pub fn files() -> Vec<(&'static str, &'static [u8])> {
+    let mut out: Vec<_> = store().files.iter().map(|(p, f)| (p.as_str(), f.raw())).collect();
+    out.sort_by(|a, b| a.0.cmp(b.0));
+    out
+}
+
 pub async fn serve(Path(path): Path<String>, headers: HeaderMap) -> Response {
     match store().files.get(&path) {
         Some(f) => f.respond(&headers, StatusCode::OK),

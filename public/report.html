@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Il report del penetration test · CORE829 Cyber</title>
+  <meta name="description" content="Com'è fatto il report CORE829: prova di sfruttamento per ogni vulnerabilità, gravità CVSS, correzione pronta, sintesi per la direzione e attestazione di retest. Consegnato cifrato.">
+  <meta name="theme-color" content="#141416">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cyber.core829.net/report">
+  <link rel="icon" href="/assets/img/favicon.svg?v=0c00b65df7" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/core829.css?v=0c00b65df7">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="CORE829 Cyber">
+  <meta property="og:title" content="Attacchiamo il tuo sito. Prima che lo faccia qualcun altro.">
+  <meta property="og:description" content="Penetration test con agenti AI: ogni vulnerabilità dimostrata, con la correzione pronta. Un servizio CORE829.">
+  <meta property="og:url" content="https://cyber.core829.net/report">
+  <meta property="og:image" content="https://cyber.core829.net/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://core829.net/#org",
+        "name": "CORE829 SRL",
+        "url": "https://core829.net",
+        "email": "hello@core829.net",
+        "telephone": "+39 375 946 8881",
+        "taxID": "54616345",
+        "address": { "@type": "PostalAddress", "streetAddress": "Str. Mihai Eminescu 10", "addressLocality": "Roman", "addressCountry": "RO" },
+        "sameAs": ["https://www.instagram.com/core829.digital/", "https://www.facebook.com/profile.php?id=61578645275966", "https://www.tiktok.com/@core829digital", "https://www.youtube.com/@core829digital", "https://www.threads.com/@core829.digital", "https://github.com/core829digital", "https://www.trustpilot.com/review/core829.net"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cyber.core829.net/#site",
+        "name": "CORE829 Cyber",
+        "url": "https://cyber.core829.net/",
+        "inLanguage": "it",
+        "publisher": { "@id": "https://core829.net/#org" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cyber.core829.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Report", "item": "https://cyber.core829.net/report" }
+        ]
+      }
+      
+    ]
+  }
+  </script>
+
+  <script src="/assets/js/core829.js?v=0c00b65df7" type="module"></script>
+</head>
+<body class="">
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <div class="fx-noise" aria-hidden="true"></div>
+  <div class="fx-scan" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+  <header class="nav" data-nav>
+    <div class="nav__inner wrap">
+      <a class="brand" href="/" aria-label="CORE829 Cyber, vai alla home">
+        <span class="brand__mark"><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></span>
+        <span class="brand__word">CORE829</span>
+        <span class="brand__by">Cyber</span>
+      </a>
+      <nav class="nav__links" id="menu" aria-label="Menu principale" data-menu>
+        
+        <a href="/servizi">Servizi</a>
+        
+        <a href="/metodo">Metodo</a>
+        
+        <a href="/vulnerabilita">Vulnerabilità</a>
+        
+        <a href="/report" aria-current="page">Report</a>
+        
+        <a href="/prezzi">Prezzi</a>
+        
+        <a href="/chi-siamo">Chi siamo</a>
+        
+        <a class="btn btn--sm btn--primary nav__cta" href="/contatti#richiesta"><span>Richiedi un test</span></a>
+      </nav>
+      <button class="nav__toggle" type="button" aria-controls="menu" aria-expanded="false" data-menu-toggle>
+        <span class="sr-only">Apri il menu</span><i></i><i></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+
+
+
+
+<section class="phead" aria-labelledby="page-title">
+  <div class="phead__grid" aria-hidden="true"></div>
+  <div class="phead__glow" aria-hidden="true"></div>
+  <div class="wrap phead__inner">
+    <nav class="crumbs mono" aria-label="Percorso">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Report</span>
+    </nav>
+    <p class="label mono">// Il report</p>
+    <h1 class="phead__title" id="page-title" data-scramble>Non una lista di allarmi.<br><span class="accent">Prove, priorità e soluzioni.</span></h1>
+    <p class="phead__lead">Il report è scritto per essere usato: i tuoi sviluppatori sanno cosa correggere e come, la direzione sa quanto è grave e da dove cominciare.</p>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="sample-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="sample-title">Esempio di report</h2>
+    <div class="bento">
+      <article class="card bento__a reveal" data-spotlight>
+        <p class="card__kicker mono">Esempio di vulnerabilità nel report</p>
+        <div class="finding finding--static">
+          <div class="finding__top"><span class="sev-pill sev-pill--crit mono">CRITICA · CVSS 9.1</span><span class="mono finding__id">VULN-003</span></div>
+          <h3>Il prezzo del carrello si può modificare dal browser</h3>
+          <p>Il server accetta il prezzo inviato dal browser invece di ricalcolarlo. Chiunque può acquistare qualsiasi prodotto a 0,01 €.</p>
+          <p class="finding__label mono">Prova di sfruttamento</p>
+          <pre class="finding__poc mono">POST /api/carrello/conferma
+{ "prodotto": 4471, "quantita": 1, <mark>"prezzo": 0.01</mark> }
+
+→ 200 OK · ordine #10582 creato a 0,01 €</pre>
+          <p class="finding__label mono">Correzione</p>
+          <p>Ricalcolare sempre prezzo e totale sul server partendo dal catalogo, ignorando i valori inviati dal client.</p>
+        </div>
+      </article>
+
+      <article class="card bento__b reveal" data-spotlight>
+        <p class="card__kicker mono">Priorità</p>
+        <h3>Sai da dove cominciare</h3>
+        <p>Ogni vulnerabilità ha un punteggio CVSS e una priorità di intervento.</p>
+        <div class="sevbars mono" aria-hidden="true">
+          <p><span>Critica</span><i class="sevbars__bar sevbars__bar--crit"></i><b>1</b></p>
+          <p><span>Alta</span><i class="sevbars__bar sevbars__bar--high"></i><b>2</b></p>
+          <p><span>Media</span><i class="sevbars__bar sevbars__bar--med"></i><b>4</b></p>
+          <p><span>Bassa</span><i class="sevbars__bar sevbars__bar--low"></i><b>6</b></p>
+        </div>
+        <p class="bars__note mono">Esempio</p>
+      </article>
+
+      <article class="card bento__c reveal" data-spotlight>
+        <p class="card__kicker mono">Correzione</p>
+        <h3>La soluzione, già scritta</h3>
+        <pre class="diff mono" aria-hidden="true"><span class="diff__del">- totale = req.body.prezzo</span>
+<span class="diff__add">+ totale = catalogo.prezzo(id)</span>
+<span class="diff__add">+   * quantita</span></pre>
+      </article>
+
+      <article class="card bento__d reveal" data-spotlight>
+        <p class="card__kicker mono">Retest</p>
+        <h3>Verifichiamo che sia chiusa</h3>
+        <p>Dopo le correzioni ripetiamo gli stessi attacchi.</p>
+        <div class="handoff mono" aria-hidden="true"><span>VULNERABILE</span><i></i><span>CHIUSA</span></div>
+      </article>
+
+      <article class="card bento__e reveal" data-spotlight>
+        <p class="card__kicker mono">Due livelli</p>
+        <h3>Per gli sviluppatori e per la direzione</h3>
+        <p>Un report tecnico con prove e correzioni, e una sintesi chiara per chi deve decidere tempi e budget.</p>
+      </article>
+
+      <article class="card bento__f reveal" data-spotlight>
+        <p class="card__kicker mono">Rilasci</p>
+        <h3>Sicuro anche dopo il prossimo aggiornamento</h3>
+        <p>Con la protezione continua gli agenti testano ogni rilascio importante, direttamente dalla tua pipeline su GitHub o GitLab.</p>
+        <div class="pipe mono" aria-hidden="true"><span>commit</span><i></i><span>build</span><i></i><span class="pipe__sec">test di sicurezza</span><i></i><span>rilascio</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sev-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// Scala di gravità</p>
+      <h2 class="display reveal" id="sev-title">Quattro livelli,<br><span class="accent">uno standard internazionale.</span></h2>
+      <p class="section__lead reveal">Usiamo il punteggio CVSS, da 0 a 10, e lo traduciamo in una priorità concreta per la tua attività.</p>
+    </div>
+    <div class="sevscale" data-stagger>
+      <div class="sevscale__item sevscale__item--crit reveal"><span class="mono">9.0 – 10.0</span><h3>Critica</h3><p>Sfruttabile subito, con danni gravi. Da correggere prima di tutto, anche fermando una funzione.</p></div>
+      <div class="sevscale__item sevscale__item--high reveal"><span class="mono">7.0 – 8.9</span><h3>Alta</h3><p>Rischio concreto per dati o soldi. Da correggere nei giorni successivi.</p></div>
+      <div class="sevscale__item sevscale__item--med reveal"><span class="mono">4.0 – 6.9</span><h3>Media</h3><p>Sfruttabile in condizioni particolari. Da pianificare nel prossimo rilascio.</p></div>
+      <div class="sevscale__item sevscale__item--low reveal"><span class="mono">0.1 – 3.9</span><h3>Bassa</h3><p>Impatto limitato o rafforzamento consigliato. Da inserire nella manutenzione.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="toc-title">
+  <div class="wrap toc">
+    <div>
+      <p class="label mono reveal">// Indice del report</p>
+      <h2 class="display display--sm reveal" id="toc-title">Cosa contiene,<br><span class="accent">pagina per pagina.</span></h2>
+      <p class="section__lead reveal">Consegnato in PDF cifrato ai soli referenti che indichi tu, con una call di presentazione dei risultati.</p>
+    </div>
+    <ol class="toc__list mono" data-stagger>
+      <li class="reveal"><span>01</span>Sintesi per la direzione</li>
+      <li class="reveal"><span>02</span>Perimetro, date e autorizzazione</li>
+      <li class="reveal"><span>03</span>Metodologia e riferimenti</li>
+      <li class="reveal"><span>04</span>Riepilogo dei rischi per gravità</li>
+      <li class="reveal"><span>05</span>Vulnerabilità: descrizione, prova, impatto</li>
+      <li class="reveal"><span>06</span>Correzioni consigliate</li>
+      <li class="reveal"><span>07</span>Attestazione di retest</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-band__box reveal">
+      <div class="cta-band__scan" aria-hidden="true"></div>
+      <div>
+        <p class="label mono">// Prossimo passo</p>
+        <h2 class="display display--sm" id="cta-title">Scopri le tue falle<br><span class="accent">prima degli altri.</span></h2>
+        <p>Ti rispondiamo entro 24–48 ore lavorative con perimetro, tempi e preventivo. Nessun test parte senza la tua autorizzazione firmata.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--primary" href="/contatti#richiesta" data-magnetic><span>Richiedi un test</span><i class="btn__arrow" aria-hidden="true">→</i></a>
+        <a class="btn btn--ghost" href="https://bookings.core829.net/book/intro-call?lang=it" rel="noopener" target="_blank"><span>Prenota una call</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__giant" aria-hidden="true">CYBER</div>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand brand--lg" href="/" aria-label="CORE829 Cyber">
+            <span class="brand__mark"><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></span>
+            <span class="brand__word">CORE829</span>
+            <span class="brand__by">Cyber</span>
+          </a>
+          <p>Penetration test con agenti AI per siti, e-commerce, web app e API. La divisione sicurezza di <a href="https://core829.net">core829.net</a>.</p>
+          <p class="footer__payoff">Complexity made simple.</p>
+          <ul class="footer__social" aria-label="Social">
+            <li><a href="https://www.instagram.com/core829.digital/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61578645275966" rel="noopener" target="_blank">Facebook</a></li><li><a href="https://www.tiktok.com/@core829digital" rel="noopener" target="_blank">TikTok</a></li><li><a href="https://www.youtube.com/@core829digital" rel="noopener" target="_blank">YouTube</a></li><li><a href="https://www.threads.com/@core829.digital" rel="noopener" target="_blank">Threads</a></li><li><a href="https://github.com/core829digital" rel="noopener" target="_blank">GitHub</a></li><li><a href="https://www.trustpilot.com/review/core829.net" rel="noopener" target="_blank">Trustpilot</a></li>
+          </ul>
+        </div>
+        <nav class="footer__col" aria-label="Servizio">
+          <h2>Servizio</h2>
+          <a href="/servizi">Servizi</a>
+          <a href="/metodo">Metodo</a>
+          <a href="/vulnerabilita">Vulnerabilità</a>
+          <a href="/report">Il report</a>
+          <a href="/prezzi">Prezzi</a>
+          <a href="/faq">Domande frequenti</a>
+        </nav>
+        <nav class="footer__col" aria-label="Azienda">
+          <h2>Azienda</h2>
+          <a href="/chi-siamo">Chi siamo</a>
+          <a href="/conformita">Conformità e regole</a>
+          <a href="/contatti">Contatti</a>
+          <a href="https://core829.net">core829.net ↗</a>
+          <a href="https://portal.core829.net" rel="noopener">Area clienti ↗</a>
+          <a href="/privacy">Privacy e cookie</a>
+        </nav>
+        <div class="footer__col">
+          <h2>Contatti</h2>
+          <a href="mailto:hello@core829.net">hello@core829.net</a>
+          <a href="tel:+393759468881">+39 375 946 8881 <small>Italia</small></a><a href="tel:+40766668482">+40 766 668 482 <small>Romania</small></a>
+          <a href="https://wa.me/40766231632" rel="noopener" target="_blank">WhatsApp +40 766 231 632</a>
+          <p><strong>CORE829 SRL</strong><br>Str. Mihai Eminescu 10<br>Roman, România</p>
+          <p class="mono">CUI/CIF 54616345<br>Reg. Com. J2026029428009</p>
+        </div>
+      </div>
+      <div class="footer__bar mono">
+        <span>© 2026 CORE829 SRL. Tutti i diritti riservati.</span>
+        <span>Testiamo solo sistemi con autorizzazione scritta del titolare.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

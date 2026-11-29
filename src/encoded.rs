@@ -44,6 +44,11 @@ impl Encoded {
         self.raw.len()
     }
 
+    /// Contenuto non compresso (per l'esportazione statica).
+    pub fn raw(&self) -> &[u8] {
+        &self.raw
+    }
+
     /// Risposta con la codifica migliore accettata dal client, oppure 304.
     pub fn respond(&self, req: &HeaderMap, status: StatusCode) -> Response {
         if status == StatusCode::OK && etag_matches(req, &self.etag) {

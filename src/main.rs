@@ -46,6 +46,14 @@ async fn main() {
 
     let config = Arc::new(Config::from_env());
     let pages = Arc::new(Pages::render(&config).expect("rendering dei template fallito"));
+
+    // `core829-cyber export <cartella>`: scrive il sito come file statici (hosting senza server, es. Vercel) ed esce.
+    let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("export") {
+        let dir = std::path::PathBuf::from(args.get(2).map_or("public", String::as_str));
+        export(&pages, &dir).unwrap_or_else(|e| panic!("esportazione in {} fallita: {e}", dir.display()));
+        return;
+    }
     let pages_count = pages.count();
     let store = Arc::new(
         RequestStore::open(&config.data_dir)
@@ -79,6 +87,31 @@ async fn main() {
         .with_graceful_shutdown(shutdown_signal())
         .await
         .expect("server terminato con errore");
+}
+
+/// Ricrea da zero `dir` con pagine e asset (stesso contenuto servito dal binario).
+fn export(pages: &Pages, dir: &std::path::Path) -> std::io::Result<()> {
+    if dir.exists() {
+        std::fs::remove_dir_all(dir)?;
+    }
+    let write = |rel: &str, data: &[u8]| -> std::io::Result<()> {
+        let path = dir.join(rel);
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        std::fs::write(path, data)
+    };
+    let mut count = 0;
+    for (file, data) in pages.static_files() {
+        write(&file, data)?;
+        count += 1;
+    }
+    for (path, data) in assets::files() {
+        write(&format!("assets/{path}"), data)?;
+        count += 1;
+    }
+    tracing::info!("esportati {count} file in {} (asset v{})", dir.display(), assets::version());
+    Ok(())
 }
 
 fn router(state: AppState) -> Router {

@@ -1,0 +1,11 @@
+# Su Vercel si pubblicano solo il sito esportato (public/) e la funzione api/richieste.js.
+# Il server Rust resta per Docker: escluso, così Vercel non prova a eseguirlo come funzione.
+/Cargo.toml
+/Cargo.lock
+/src
+/templates
+/assets
+/target
+/data
+/Dockerfile
+/.dockerignore
