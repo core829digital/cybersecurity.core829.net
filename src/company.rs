@@ -91,7 +91,7 @@ pub const CORE829: Company = Company {
     ],
     whatsapp: "+40 766 231 632",
     whatsapp_href: "https://wa.me/40766231632",
-    booking_url: "https://bookings.core829.net/book/intro-call?lang=it",
+    booking_url: "https://bookings.core829.net/book/intro-call?lang=it&service=cybersecurity",
     portal_url: "https://portal.core829.net",
     people: &[
         Person { name: "Stefan Serban", initials: "SS", role: "Fondatore" },
@@ -103,7 +103,6 @@ pub const CORE829: Company = Company {
         Social { name: "TikTok", url: "https://www.tiktok.com/@core829digital" },
         Social { name: "YouTube", url: "https://www.youtube.com/@core829digital" },
         Social { name: "Threads", url: "https://www.threads.com/@core829.digital" },
-        Social { name: "GitHub", url: "https://github.com/core829digital" },
         Social { name: "Trustpilot", url: "https://www.trustpilot.com/review/core829.net" },
     ],
 };
