@@ -1,19 +1,19 @@
 {% extends "de/base.html" %}
 
-{% block title %}Domande frequenti sul penetration test · CORE829 Cyber{% endblock %}
-{% block description %}Cos'è un penetration test, è legale, può danneggiare il sito, quanto costa e quanto dura. Tutte le risposte sul servizio CORE829 Cyber.{% endblock %}
+{% block title %}Häufige Fragen zum Penetrationstest · CORE829 Cyber{% endblock %}
+{% block description %}Was ein Penetrationstest ist, ob er legal ist, ob er die Website beschädigen kann, was er kostet und wie lange er dauert. Alle Antworten zum Service von CORE829 Cyber.{% endblock %}
 {% block jsonld %},
       {{ c.faq_jsonld()|safe }}
 {% endblock %}
 
 {% block main %}
-{% let eyebrow = "Domande frequenti" %}
-{% let title = "Le risposte," %}
-{% let accent = "prima di chiedere." %}
-{% let lead = "Tutto quello che ci chiedono più spesso su servizio, legalità, tempi e costi. Non trovi la tua domanda? Scrivici." %}
+{% let eyebrow = "Häufige Fragen" %}
+{% let title = "Die Antworten," %}
+{% let accent = "bevor Sie fragen." %}
+{% let lead = "Alles, was wir am häufigsten zu Leistung, Rechtslage, Dauer und Kosten gefragt werden. Ihre Frage ist nicht dabei? Schreiben Sie uns." %}
 {% include "de/partials/page_head.html" %}
 
-<section class="section section--tight faq" aria-label="Domande frequenti">
+<section class="section section--tight faq" aria-label="Häufige Fragen">
   <div class="wrap faq-groups">
     {% for g in c.faq %}
     <div class="faq-group">

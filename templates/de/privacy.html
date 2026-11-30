@@ -1,38 +1,39 @@
 {% extends "de/base.html" %}
-{% block title %}Privacy e cookie · CORE829 Cyber{% endblock %}
-{% block description %}Informativa privacy e cookie del sito CORE829 Cyber di CORE829 SRL.{% endblock %}
+{% block title %}Datenschutz und Cookies · CORE829 Cyber{% endblock %}
+{% block description %}Datenschutz- und Cookie-Hinweise der Website CORE829 Cyber der CORE829 SRL.{% endblock %}
 {% block body_class %}page-legal{% endblock %}
 {% block main %}
 <article class="section legal">
   <div class="wrap wrap--narrow">
-    <nav class="crumbs mono" aria-label="Percorso"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ c.name }}</span></nav>
-    <p class="label mono">// Informativa</p>
-    <h1 class="display">Privacy e cookie</h1>
-    <p class="legal__meta mono">Ultimo aggiornamento: 27 novembre 2026</p>
+    <nav class="crumbs mono" aria-label="Brotkrümelnavigation"><a href="{{ c.home() }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ c.name }}</span></nav>
+    <p class="label mono">// Hinweise</p>
+    <h1 class="display">Datenschutz und Cookies</h1>
+    <p class="legal__meta mono">Stand: 27. November 2026</p>
 
-    <h2>Chi tratta i tuoi dati</h2>
-    <p>Il titolare del trattamento è <strong>{{ c.co.legal_name }}</strong>, {{ c.co.street }}, {{ c.co.city }}, {{ c.co.country }}, CUI/CIF {{ c.co.cui }}, Reg. Com. {{ c.co.reg_com }}. Per qualsiasi domanda sui tuoi dati scrivi a <a href="mailto:{{ c.co.email }}">{{ c.co.email }}</a>.</p>
+    <h2>Wer Ihre Daten verarbeitet</h2>
+    <p>Verantwortlicher ist die <strong>{{ c.co.legal_name }}</strong>, {{ c.co.street }}, {{ c.co.city }}, {{ c.co.country }}, Steuer-Nr. (CUI/CIF) {{ c.co.cui }}, Handelsreg. {{ c.co.reg_com }}. Bei Fragen zu Ihren Daten schreiben Sie an <a href="mailto:{{ c.co.email }}">{{ c.co.email }}</a>.</p>
 
-    <h2>Quali dati raccogliamo</h2>
-    <p>Solo i dati che inserisci nel modulo di richiesta: nome e cognome, azienda, email, telefono (facoltativo), indirizzo e tipo del sistema da testare, servizio di interesse, il messaggio e la tua dichiarazione di essere titolare del sistema o autorizzato dal titolare. Non registriamo il tuo indirizzo IP insieme alla richiesta.</p>
+    <h2>Welche Daten wir erheben</h2>
+    <p>Nur die Daten, die Sie in das Anfrageformular eingeben: Vor- und Nachname, Unternehmen, E-Mail, Telefon (optional), Adresse und Art des zu testenden Systems, gewünschte Leistung, Ihre Nachricht und Ihre Erklärung, Inhaber des Systems oder vom Inhaber ermächtigt zu sein. Wir speichern Ihre IP-Adresse nicht zusammen mit der Anfrage.</p>
 
-    <h2>Perché li usiamo</h2>
-    <p>Per rispondere alla tua richiesta, definire con te il perimetro del test e inviarti una proposta. La base giuridica è l'esecuzione di misure precontrattuali richieste da te (art. 6, par. 1, lett. b del GDPR). Non usiamo questi dati per pubblicità e non li cediamo a terzi. Nessun test viene eseguito sulla base di questo modulo: serve sempre un incarico scritto e firmato.</p>
+    <h2>Wofür wir sie nutzen</h2>
+    <p>Um Ihre Anfrage zu beantworten, mit Ihnen den Umfang des Tests festzulegen und Ihnen ein Angebot zu senden. Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Wir nutzen diese Daten nicht für Werbung und geben sie nicht an Dritte weiter. Auf Grundlage dieses Formulars wird kein Test durchgeführt: Es ist immer eine schriftliche, unterschriebene Beauftragung nötig.</p>
 
-    <h2>Per quanto tempo</h2>
-    <p>Conserviamo i dati per il tempo necessario a gestire la richiesta. Se non diventi cliente, li cancelliamo entro 12 mesi dall'ultimo contatto.</p>
+    <h2>Wie lange</h2>
+    <p>Wir speichern die Daten so lange, wie es für die Bearbeitung der Anfrage nötig ist. Werden Sie nicht Kunde, löschen wir sie spätestens 12 Monate nach dem letzten Kontakt.</p>
 
-    <h2>Dove sono conservati</h2>
-    <p>Su server situati nell'Unione Europea, gestiti da fornitori che agiscono come responsabili del trattamento per conto di {{ c.co.legal_name }}, vincolati da un accordo sul trattamento dei dati.</p>
+    <h2>Wo sie gespeichert werden</h2>
+    <p>Auf Servern in der Europäischen Union, betrieben von Anbietern, die als Auftragsverarbeiter im Auftrag der {{ c.co.legal_name }} tätig und durch einen Auftragsverarbeitungsvertrag gebunden sind.</p>
 
-    <h2>I tuoi diritti</h2>
-    <p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti o riceverli in un formato portabile (artt. 15–22 GDPR), scrivendo a <a href="mailto:{{ c.co.email }}">{{ c.co.email }}</a>. Puoi presentare reclamo all'autorità di controllo rumena (ANSPDCP, Bucarest) o all'autorità del tuo Paese di residenza, in Italia il Garante per la protezione dei dati personali.</p>
+    <h2>Ihre Rechte</h2>
+    <p>Sie können jederzeit Auskunft über Ihre Daten verlangen sowie deren Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch oder Übertragung in einem portablen Format (Art. 15–22 DSGVO), indem Sie an <a href="mailto:{{ c.co.email }}">{{ c.co.email }}</a> schreiben. Sie können sich bei der rumänischen Aufsichtsbehörde (ANSPDCP, Bukarest) oder bei der Aufsichtsbehörde Ihres Wohnsitzlandes beschweren.</p>
 
-    <h2>Cookie</h2>
-    <p>Questo sito <strong>non usa cookie</strong>: né di profilazione, né analitici, né di terze parti. I caratteri tipografici sono ospitati sui nostri server, quindi la tua visita non viene comunicata a servizi esterni. Per questo non vedi alcun banner dei cookie.</p>
+    <h2>Cookies</h2>
+    <p>Diese Website <strong>verwendet keine Cookies</strong>: weder zur Profilbildung noch für Statistiken noch von Dritten. Die Schriften liegen auf unseren eigenen Servern, Ihr Besuch wird also an keine externen Dienste übermittelt. Deshalb sehen Sie auch kein Cookie-Banner.</p>
 
-    <h2>Altri documenti</h2>
-    <p>L'informativa completa di CORE829 e i termini di servizio sono su <a href="{{ c.co.main_site }}/it/privacy-policy">core829.net/it/privacy-policy</a> e <a href="{{ c.co.main_site }}/it/termini-di-servizio">core829.net/it/termini-di-servizio</a>.</p>
+    <h2>Weitere Dokumente</h2>
+    <p>Die vollständige Datenschutzerklärung von CORE829 und die Nutzungsbedingungen finden Sie unter <a href="{{ c.co.main_site }}/de/privacy-policy">core829.net/de/privacy-policy</a> und <a href="{{ c.co.main_site }}/de/termini-di-servizio">core829.net/de/termini-di-servizio</a>.</p>
+    <p>Dies ist eine Übersetzung zur Information; bei Abweichungen gilt die italienische Fassung.</p>
   </div>
 </article>
 {% endblock %}
