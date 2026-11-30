@@ -27,7 +27,7 @@ const PLANS: &[Plan] = &[
             "Test von außen (Black-Box)",
             "OWASP Top 10 und Konfiguration",
             "Ausnutzungsnachweis für jede Schwachstelle",
-            "Bericht mit Korrekturen",
+            "Bericht auf Englisch oder Italienisch, mit Korrekturen",
         ],
         featured: false,
     },

@@ -27,7 +27,7 @@ const PLANS: &[Plan] = &[
             "Test din exterior (black-box)",
             "OWASP Top 10 și configurări",
             "Dovadă de exploatare pentru fiecare vulnerabilitate",
-            "Raport cu corecturile",
+            "Raport în engleză sau italiană, cu corecturile",
         ],
         featured: false,
     },

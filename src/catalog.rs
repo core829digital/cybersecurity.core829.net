@@ -34,7 +34,7 @@ pub const PLANS_INFO: &[Plan] = &[
             "Test dall'esterno (black-box)",
             "OWASP Top 10 e configurazioni",
             "Prova di sfruttamento per ogni vulnerabilità",
-            "Report in italiano con le correzioni",
+            "Report in italiano o inglese, con le correzioni",
         ],
         featured: false,
     },
