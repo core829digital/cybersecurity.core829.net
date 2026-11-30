@@ -1,0 +1,84 @@
+{% extends "en/base.html" %}
+
+{% block title %}Penetration testing prices · CORE829 Cyber{% endblock %}
+{% block description %}Clear prices in euros: Check-up from €{{ c.plans[0].price }}, Full pentest from €{{ c.plans[1].price }}, Continuous protection from €{{ c.plans[2].price }} per month. Enterprise tailored. Excluding VAT.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "Pricing" %}
+{% let title = "The cost of a test." %}
+{% let accent = "Not the cost of an attack." %}
+{% let lead = "Clear prices in euros. The final quote depends on the scope and we confirm it in writing before we start." %}
+{% include "en/partials/page_head.html" %}
+
+<section class="section section--tight pricing" aria-label="Price list">
+  <div class="wrap">
+    <div class="plans plans--3" data-stagger>
+      {% for p in c.plans %}
+      <article class="plan card reveal{% if p.featured %} plan--featured{% endif %}" data-spotlight>
+        {% if p.featured %}<p class="plan__badge mono">Most requested</p>{% endif %}
+        <h2 class="plan__name mono">{{ p.name }}</h2>
+        <p class="plan__for">{{ p.audience }}</p>
+        <p class="plan__price">
+          <span class="plan__from mono">from</span>
+          <span class="plan__cur">€</span><span class="plan__num">{{ p.price }}</span>
+          <span class="plan__per">{{ p.unit }}</span>
+        </p>
+        <p class="plan__note mono">Excluding VAT</p>
+        <ul class="plan__list">
+          {% for f in p.features %}<li>{{ f }}</li>{% endfor %}
+        </ul>
+        <a class="btn {% if p.featured %}btn--primary{% else %}btn--line{% endif %} btn--block" href="/en/contatti?servizio={{ p.id }}#richiesta"><span>Request {{ p.name }}</span></a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="enterprise card reveal" data-spotlight>
+      <div>
+        <h2 class="mono">Enterprise</h2>
+        <p>Several applications, source code review, NIS2 compliance support, tests scheduled throughout the year and a tailored contract.</p>
+      </div>
+      <p class="enterprise__price"><b>tailored</b></p>
+      <a class="btn btn--line" href="/en/contatti?servizio=enterprise#richiesta"><span>Let's talk</span></a>
+    </div>
+
+    <ul class="pricing__notes mono reveal">
+      <li>Authorisation and domain verification included</li>
+      <li>Clear, actionable report</li>
+      <li>Encrypted delivery</li>
+      <li>Results presentation call</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="factors-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// What affects the price</p>
+      <h2 class="display reveal" id="factors-title">You pay for the scope.<br><span class="accent">Not the hours.</span></h2>
+    </div>
+    <div class="factors" data-stagger>
+      <div class="factor reveal"><span class="mono">01</span><h3>Size</h3><p>Number of pages, features and endpoints to test.</p></div>
+      <div class="factor reveal"><span class="mono">02</span><h3>User roles</h3><p>Each role with different permissions is tested separately.</p></div>
+      <div class="factor reveal"><span class="mono">03</span><h3>Mode</h3><p>From the outside, with login or with access to the source code.</p></div>
+      <div class="factor reveal"><span class="mono">04</span><h3>Constraints</h3><p>Narrow time windows or dedicated test environments.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="pfaq-title">
+  <div class="wrap faq__grid faq">
+    <div>
+      <p class="label mono reveal">// Pricing questions</p>
+      <h2 class="display display--sm reveal" id="pfaq-title">Clear<br><span class="accent">before you sign.</span></h2>
+    </div>
+    <div class="faq__list">
+      <details class="reveal"><summary>Can the price change during the test?</summary><div><p>No. The signed quote is final for the agreed scope. If new parts to analyse emerge during the test, we propose them to you first and you decide.</p></div></details>
+      <details class="reveal"><summary>Is the retest included?</summary><div><p>In the Full pentest, yes: one free retest after the fixes. For the Check-up the retest can be added to the quote.</p></div></details>
+      <details class="reveal"><summary>How is payment made?</summary><div><p>By bank transfer against an invoice issued by {{ c.co.legal_name }}. The terms are stated in the quote.</p></div></details>
+      <details class="reveal"><summary>Do you have prices for agencies?</summary><div><p>Yes, through the partner programme. Write to <a href="mailto:partnerships@core829.net">partnerships@core829.net</a> or go to <a href="/en/servizi#partner">Services</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
+{% include "en/partials/cta.html" %}
+{% endblock %}

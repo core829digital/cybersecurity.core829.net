@@ -1,4 +1,26 @@
 /* --------------------------------------------------------------------------
+   Scorrimento fluido (Lenis): rotella e trackpad più morbidi, ancore con il giusto
+   spazio sotto l'header. Disattivato con prefers-reduced-motion; sul touch resta
+   lo scorrimento nativo del telefono.
+   -------------------------------------------------------------------------- */
+let lenis = null;
+function initSmoothScroll() {
+  if (REDUCED || typeof globalThis.Lenis !== "function") return;
+  const navH = () => parseFloat(getComputedStyle(root).getPropertyValue("--nav-h")) || 72;
+  lenis = new globalThis.Lenis({
+    lerp: 0.1,
+    smoothWheel: true,
+    autoRaf: true,
+    anchors: { offset: -(navH() + 16) },
+  });
+  // Arrivo su una pagina con #ancora (es. /contatti#richiesta): stessa posizione dello scorrimento nativo.
+  if (location.hash) {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) requestAnimationFrame(() => lenis.scrollTo(target, { offset: -(navH() + 16), immediate: true }));
+  }
+}
+
+/* --------------------------------------------------------------------------
    Navigazione, progresso di lettura, menu mobile
    -------------------------------------------------------------------------- */
 function initNav() {
@@ -27,7 +49,7 @@ function initNav() {
     const set = (open) => {
       menu.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      $(".sr-only", toggle).textContent = open ? "Chiudi il menu" : "Apri il menu";
+      $(".sr-only", toggle).textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
     };
     toggle.addEventListener("click", () => set(!menu.classList.contains("is-open")));
     $$("a", menu).forEach((a) => a.addEventListener("click", () => set(false)));

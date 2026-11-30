@@ -118,3 +118,23 @@
   .finding { margin-left: 0; }
   .cl { grid-template-columns: 34px 50px 1fr; gap: 6px; }
 }
+
+/* ==========================================================================
+   SELETTORE LINGUA (header: pillola compatta; menu mobile e footer: elenco)
+   ========================================================================== */
+.langs { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.nav .nav__links .langs a:not(.btn) {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 28px; padding: 0 8px;
+  border: 0; border-radius: 999px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim);
+  text-decoration: none; transition: color .25s, background-color .25s;
+}
+.nav .nav__links .langs a:not(.btn)::after { display: none; }
+.nav .nav__links .langs a:not(.btn):hover { color: var(--text); }
+.nav .nav__links .langs a[aria-current="true"] { color: var(--text); background: var(--red-a16); }
+.langs--footer { border: 0; padding: 0; gap: 14px; }
+.langs--footer a { color: var(--dim); text-decoration: none; transition: color .25s; }
+.langs--footer a:hover, .langs--footer a[aria-current="true"] { color: var(--text); }
+@media (max-width: 1180px) {
+  .nav .nav__links .langs { align-self: flex-start; margin-top: 18px; }
+  .nav .nav__links .langs a:not(.btn) { min-width: 44px; height: 40px; font-size: 12px; }
+}

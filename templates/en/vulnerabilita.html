@@ -1,0 +1,72 @@
+{% extends "en/base.html" %}
+
+{% block title %}The vulnerabilities we find · CORE829 Cyber{% endblock %}
+{% block description %}Access control, injections, XSS, SSRF, business logic, sessions, APIs and configuration: the vulnerabilities our AI agents look for and prove, with realistic examples by sector.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "Vulnerabilities" %}
+{% let title = "The flaws that matter." %}
+{% let accent = "The ones an attacker actually uses." %}
+{% let lead = "We cover the OWASP Top 10 and beyond: including the logic errors specific to your business, which no automated scanner can understand." %}
+{% include "en/partials/page_head.html" %}
+
+<section class="section section--tight" aria-label="Vulnerability categories">
+  <div class="wrap">
+    <div class="vulns" data-stagger>
+      <article class="vuln card reveal" data-spotlight><p class="vuln__tag mono">ACCESS</p><h2>Access control</h2><p>Other users' data reachable by changing a number in the address (IDOR), administrator privileges obtained without having them, login that can be bypassed.</p><p class="vuln__impact mono">Impact: data theft, GDPR breach</p></article>
+      <article class="vuln card reveal" data-spotlight><p class="vuln__tag mono">INJECTION</p><h2>Injections</h2><p>SQL and NoSQL, system commands, server-side templates (SSTI): input that the site executes instead of treating it as plain text.</p><p class="vuln__impact mono">Impact: reading or changing the database</p></article>
+      <article class="vuln card reveal" data-spotlight><p class="vuln__tag mono">SERVER</p><h2>Server side</h2><p>SSRF, XXE, insecure deserialisation and remote code execution: the flaws that open the doors to your infrastructure.</p><p class="vuln__impact mono">Impact: control of the server</p></article>
+      <article class="vuln card reveal" data-spotlight><p class="vuln__tag mono">CLIENT</p><h2>Browser side</h2><p>Stored, reflected and DOM XSS, CSRF, prototype pollution: attacks that hit your customers through your website.</p><p class="vuln__impact mono">Impact: customer accounts compromised</p></article>
+      <article class="vuln card reveal" data-spotlight><p class="vuln__tag mono">LOGIC</p><h2>Business logic</h2><p>Cart prices that can be changed, reusable coupons, mandatory steps skipped, race conditions on payments.</p><p class="vuln__impact mono">Impact: direct financial losses</p></article>
+      <article class="vuln card reveal" data-spotlight><p class="vuln__tag mono">SESSIONS</p><h2>Authentication and sessions</h2><p>JWT tokens that can be tampered with, sessions that do not expire after logout, weak protection against repeated login attempts.</p><p class="vuln__impact mono">Impact: access to other people's accounts</p></article>
+      <article class="vuln card reveal" data-spotlight><p class="vuln__tag mono">API</p><h2>APIs</h2><p>Endpoints without authentication, fields the user should not be able to change (mass assignment), rate limits that can be bypassed.</p><p class="vuln__impact mono">Impact: data and functions exposed to apps</p></article>
+      <article class="vuln card reveal" data-spotlight><p class="vuln__tag mono">CONFIG</p><h2>Configuration and cloud</h2><p>Services exposed by mistake, reachable admin panels, missing security headers, components with known vulnerabilities.</p><p class="vuln__impact mono">Impact: a way in for other attacks</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section sectors" id="scenari" aria-labelledby="sectors-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// Scenarios</p>
+      <h2 class="display reveal" id="sectors-title">Every business has its weak spots.<br><span class="accent">The agents know where to look.</span></h2>
+      <p class="section__lead reveal">Pick a case and watch a live test campaign. Targets and vulnerabilities are realistic examples, not real clients.</p>
+    </div>
+    <div class="sectors__grid">
+      <div class="sectors__tabs reveal" role="tablist" aria-label="Choose a scenario" data-sector-tabs>
+        <button type="button" role="tab" aria-selected="true" data-sector="ecommerce"><span class="mono">01</span> Online store<small>Cart, payments, customer accounts</small></button>
+        <button type="button" role="tab" aria-selected="false" data-sector="saas"><span class="mono">02</span> Web apps and SaaS<small>Data separation between clients, roles, permissions</small></button>
+        <button type="button" role="tab" aria-selected="false" data-sector="sanita"><span class="mono">03</span> Healthcare<small>Medical reports, bookings, health data</small></button>
+        <button type="button" role="tab" aria-selected="false" data-sector="wordpress"><span class="mono">04</span> WordPress sites<small>Plugins, admin panel, forms</small></button>
+        <button type="button" role="tab" aria-selected="false" data-sector="api"><span class="mono">05</span> APIs<small>Mobile apps, integrations, external services</small></button>
+      </div>
+      <div class="sectors__demo reveal">
+        <div class="demo-frame">
+          <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--tr" aria-hidden="true"></span>
+          <span class="corner corner--bl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
+          {% include "en/partials/console.html" %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="vs-title">
+  <div class="wrap">
+    <div class="compare reveal">
+      <h2 class="display display--sm" id="vs-title">Automated scanner<br><span class="accent">or penetration test?</span></h2>
+      <div class="compare__table" role="table" aria-label="Comparison">
+        <div role="row" class="compare__row compare__row--head mono"><span role="columnheader"><span class="sr-only">Feature</span></span><span role="columnheader">Scanner</span><span role="columnheader">CORE829 Cyber</span></div>
+        <div role="row" class="compare__row"><span role="rowheader">Proof that the flaw is exploitable</span><span role="cell">No</span><span role="cell"><b>Yes, for each one</b></span></div>
+        <div role="row" class="compare__row"><span role="rowheader">False alarms</span><span role="cell">Many</span><span role="cell"><b>Removed before the report</b></span></div>
+        <div role="row" class="compare__row"><span role="rowheader">Business logic</span><span role="cell">Does not understand it</span><span role="cell"><b>Tested</b></span></div>
+        <div role="row" class="compare__row"><span role="rowheader">Chained flaws</span><span role="cell">No</span><span role="cell"><b>Yes</b></span></div>
+        <div role="row" class="compare__row"><span role="rowheader">Ready-made fix</span><span role="cell">Generic</span><span role="cell"><b>Specific to your code</b></span></div>
+        <div role="row" class="compare__row"><span role="rowheader">Human review</span><span role="cell">No</span><span role="cell"><b>Yes, CORE829 team</b></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "en/partials/cta.html" %}
+{% endblock %}

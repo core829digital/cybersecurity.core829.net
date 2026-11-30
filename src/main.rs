@@ -9,6 +9,7 @@ mod catalog;
 mod company;
 mod config;
 mod encoded;
+mod i18n;
 mod pages;
 mod requests;
 mod security;

@@ -1,0 +1,129 @@
+{% extends "en/base.html" %}
+
+{% block title %}Penetration testing services · CORE829 Cyber{% endblock %}
+{% block description %}Security check-up, full penetration test and continuous protection for websites, online stores, web apps and APIs. External, authenticated or source-code testing, with report and retest.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "Services" %}
+{% let title = "A test for every stage." %}
+{% let accent = "From check-up to continuous protection." %}
+{% let lead = "Choose the depth that fits your system. In every service the AI agents attack, the CORE829 team verifies, and you receive proof and fixes." %}
+{% include "en/partials/page_head.html" %}
+
+<section class="section section--tight" aria-label="List of services">
+  <div class="wrap svc-detail">
+    {% let p = c.plans[0] %}
+    <article class="svc-row reveal" id="{{ p.id }}">
+      <div class="svc-row__head">
+        <span class="svc__idx mono">01</span>
+        <h2>{{ p.name }}</h2>
+        <p class="svc__price mono">from <b>€{{ p.price }}</b> {{ p.unit }}</p>
+      </div>
+      <div class="svc-row__body">
+        <p class="svc-row__lead">A quick snapshot of your website's security, seen from the outside as an attacker sees it. Ideal for company websites and small online stores that have never been tested.</p>
+        <dl class="specs">
+          <div><dt>For</dt><dd>{{ p.audience }}</dd></div>
+          <div><dt>Mode</dt><dd>Black-box: from the outside, without credentials</dd></div>
+          <div><dt>Coverage</dt><dd>OWASP Top 10, configuration, outdated components, data exposure</dd></div>
+          <div><dt>You receive</dt><dd>A report with proof of exploitation and a fix for every vulnerability</dd></div>
+          <div><dt>Timing</dt><dd>Usually a few days after the authorisation is signed</dd></div>
+        </dl>
+        <a class="btn btn--line" href="/en/contatti?servizio={{ p.id }}#richiesta"><span>Request the {{ p.name }}</span></a>
+      </div>
+    </article>
+
+    {% let p = c.plans[1] %}
+    <article class="svc-row svc-row--featured reveal" id="{{ p.id }}">
+      <div class="svc-row__head">
+        <span class="svc__idx mono">02</span>
+        <h2>{{ p.name }}</h2>
+        <p class="svc__price mono">from <b>€{{ p.price }}</b> {{ p.unit }}</p>
+        <p class="plan__badge plan__badge--inline mono">Most requested</p>
+      </div>
+      <div class="svc-row__body">
+        <p class="svc-row__lead">The in-depth test for anyone handling customer data, payments or private areas. The agents also log in with test users and check roles, permissions and business logic.</p>
+        <dl class="specs">
+          <div><dt>For</dt><dd>{{ p.audience }}</dd></div>
+          <div><dt>Mode</dt><dd>Black-box and authenticated (grey-box) with test users across several roles</dd></div>
+          <div><dt>Coverage</dt><dd>Web app and its APIs, access control, sessions, business logic, server side and client side</dd></div>
+          <div><dt>You receive</dt><dd>Technical report, management summary, results presentation call</dd></div>
+          <div><dt>Included</dt><dd>Free retest after the fixes, certified in the report</dd></div>
+        </dl>
+        <a class="btn btn--primary" href="/en/contatti?servizio={{ p.id }}#richiesta"><span>Request the {{ p.name }}</span><i class="btn__arrow" aria-hidden="true">→</i></a>
+      </div>
+    </article>
+
+    {% let p = c.plans[2] %}
+    <article class="svc-row reveal" id="{{ p.id }}">
+      <div class="svc-row__head">
+        <span class="svc__idx mono">03</span>
+        <h2>{{ p.name }}</h2>
+        <p class="svc__price mono">from <b>€{{ p.price }}</b> {{ p.unit }}</p>
+      </div>
+      <div class="svc-row__body">
+        <p class="svc-row__lead">Every release can open a new flaw. With continuous protection the agents test important changes straight from your pipeline, before they reach production.</p>
+        <dl class="specs">
+          <div><dt>For</dt><dd>{{ p.audience }}</dd></div>
+          <div><dt>Mode</dt><dd>White-box: read-only source code plus tests on the staging environment</dd></div>
+          <div><dt>Integrations</dt><dd>GitHub and GitLab: tests linked to pull requests</dd></div>
+          <div><dt>You receive</dt><dd>Immediate alerts on new vulnerabilities and a monthly risk summary</dd></div>
+          <div><dt>Support</dt><dd>A dedicated CORE829 contact</dd></div>
+        </dl>
+        <a class="btn btn--line" href="/en/contatti?servizio={{ p.id }}#richiesta"><span>Request {{ p.name }}</span></a>
+      </div>
+    </article>
+
+    <article class="svc-row reveal" id="enterprise">
+      <div class="svc-row__head">
+        <span class="svc__idx mono">04</span>
+        <h2>Enterprise</h2>
+        <p class="svc__price mono"><b>tailored</b></p>
+      </div>
+      <div class="svc-row__body">
+        <p class="svc-row__lead">For organisations with several applications, regulatory obligations or critical systems.</p>
+        <dl class="specs">
+          <div><dt>Scope</dt><dd>Several applications, APIs and environments, with source code review</dd></div>
+          <div><dt>Compliance</dt><dd>Documentation support for GDPR, NIS2 and supplier audits</dd></div>
+          <div><dt>Planning</dt><dd>Tests scheduled throughout the year and targeted manual checks</dd></div>
+          <div><dt>Contract</dt><dd>Tailored, with agreed service levels</dd></div>
+        </dl>
+        <a class="btn btn--line" href="/en/contatti?servizio=enterprise#richiesta"><span>Let's talk</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section install" aria-labelledby="modes-title">
+  <div class="wrap install__grid">
+    <div class="install__copy">
+      <p class="label mono reveal" data-scramble>// Test modes</p>
+      <h2 class="display reveal" id="modes-title">From the outside, with login<br><span class="accent">or from the code.</span></h2>
+      <p class="section__lead reveal">You decide the scope and we write it into the authorisation: what to test, at what times and what to exclude. The agents never go beyond it.</p>
+      <ul class="platforms reveal" aria-label="Systems we can test">
+        <li>Company websites</li><li>Online stores</li><li>Web apps</li><li>SaaS</li><li>REST APIs</li><li>OpenAPI and Postman</li><li>WordPress</li><li>Git repositories</li>
+      </ul>
+    </div>
+    {% include "en/partials/terminal.html" %}
+  </div>
+</section>
+
+<section class="section agency" aria-labelledby="agency-title">
+  <div class="wrap">
+    <div class="agency__box reveal" id="partner">
+      <div class="agency__copy">
+        <p class="label mono">// Partners</p>
+        <h2 class="display display--sm" id="agency-title">Are you a web agency?<br><span class="accent">Deliver websites already tested.</span></h2>
+        <p>Add penetration testing to your projects and maintenance contracts. You keep the client, we run the tests and give you a report to hand over. Write to us at <a href="mailto:partnerships@core829.net">partnerships@core829.net</a>.</p>
+      </div>
+      <ul class="agency__perks mono">
+        <li><b>Prices</b><span>reserved for partners</span></li>
+        <li><b>Reports</b><span>with your agency's brand</span></li>
+        <li><b>0</b><span>security skills required</span></li>
+      </ul>
+      <a class="btn btn--primary" href="/en/contatti?tipo=agenzia#richiesta"><span>Become a partner</span><i class="btn__arrow" aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+
+{% include "en/partials/cta.html" %}
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "en/base.html" %}
+
+{% block title %}Compliance and rules of engagement · CORE829 Cyber{% endblock %}
+{% block description %}We only test with the owner's written authorisation and domain verification. Non-destructive tests, confidentiality and data in the EU. How a penetration test helps with GDPR Art. 32, NIS2 and DORA.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "Compliance" %}
+{% let title = "Hackers, yes." %}
+{% let accent = "Outlaws, never." %}
+{% let lead = "Attacking a system without permission is a crime. That is why every test we run follows written, signed and verifiable rules." %}
+{% include "en/partials/page_head.html" %}
+
+<section class="section section--tight compliance" aria-labelledby="rules-title">
+  <div class="wrap compliance__grid">
+    <div class="radar reveal" aria-hidden="true">
+      <div class="radar__ring"></div><div class="radar__ring"></div><div class="radar__ring"></div>
+      <div class="radar__sweep"></div>
+      <span class="radar__node mono radar__node--1">AUTHORISATION</span>
+      <span class="radar__node mono radar__node--2">GDPR ART. 32</span>
+      <span class="radar__node mono radar__node--3">NIS2</span>
+      <span class="radar__node mono radar__node--4">OWASP</span>
+      <div class="radar__core">{% include "partials/mark.html" %}</div>
+    </div>
+    <div>
+      <p class="label mono reveal">// Rules of engagement</p>
+      <h2 class="display display--sm reveal" id="rules-title">Six rules that<br><span class="accent">never change.</span></h2>
+      <ul class="checks" data-stagger>
+        <li class="reveal"><b>Written authorisation, always.</b> No test starts without the engagement letter signed by the system owner, with scope, dates and exclusions.</li>
+        <li class="reveal"><b>Verified domain.</b> Before starting we check that the website is yours, with a DNS record or a file on the server.</li>
+        <li class="reveal"><b>Agreed scope and hours.</b> We only test what is in the engagement, in the time windows you choose.</li>
+        <li class="reveal"><b>Non-destructive tests.</b> No deletion of data and no flooding attacks (DoS) that could stop the service.</li>
+        <li class="reveal"><b>Immediate stop.</b> You have a direct contact to suspend the test at any time.</li>
+        <li class="reveal"><b>Strict confidentiality.</b> Non-disclosure agreement, encrypted reports, data stored in the EU and deleted at the end of the engagement.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="law-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// Regulatory framework</p>
+      <h2 class="display reveal" id="law-title">A test that also helps you<br><span class="accent">with regulation.</span></h2>
+      <p class="section__lead reveal">A penetration test report is one of the most concrete documents to show that security is verified, not just declared.</p>
+    </div>
+    <div class="laws" data-stagger>
+      <article class="law card reveal" data-spotlight>
+        <p class="law__ref mono">Regulation (EU) 2016/679</p>
+        <h3>GDPR, Article 32</h3>
+        <p>It requires a process for regularly testing, assessing and evaluating the effectiveness of security measures. The report, with dates and results, documents it.</p>
+      </article>
+      <article class="law card reveal" data-spotlight>
+        <p class="law__ref mono">Directive (EU) 2022/2555 · It. Leg. Decree 138/2024</p>
+        <h3>NIS2</h3>
+        <p>The entities concerned must manage cybersecurity risks and assess the effectiveness of the measures adopted, including across the supply chain.</p>
+      </article>
+      <article class="law card reveal" data-spotlight>
+        <p class="law__ref mono">Regulation (EU) 2022/2554</p>
+        <h3>DORA</h3>
+        <p>For the financial sector it requires periodic digital operational resilience testing, including tests on exposed applications.</p>
+      </article>
+      <article class="law card reveal" data-spotlight>
+        <p class="law__ref mono">Art. 615-ter It. Criminal Code · Art. 360 Ro. Criminal Code</p>
+        <h3>Unauthorised access</h3>
+        <p>In Italy and Romania unauthorised access to a computer system is a crime. The owner's written authorisation is what makes the test lawful.</p>
+      </article>
+    </div>
+    <p class="note reveal">The information on this page is for general guidance and does not constitute legal advice. To assess your organisation's specific obligations, consult your adviser.</p>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="data-title">
+  <div class="wrap">
+    <div class="datahandling reveal">
+      <h2 class="mono" id="data-title">How we handle test data</h2>
+      <ul>
+        <li><b>Where</b><span>On servers located in the European Union</span></li>
+        <li><b>Who sees it</b><span>Only the assigned CORE829 team and the contacts you name</span></li>
+        <li><b>How we deliver it</b><span>Encrypted PDF report, password sent through a separate channel</span></li>
+        <li><b>For how long</b><span>Until the end of the period agreed in the engagement, then deleted</span></li>
+        <li><b>AI models</b><span>Providers whose contracts exclude the use of data for training</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% include "en/partials/cta.html" %}
+{% endblock %}

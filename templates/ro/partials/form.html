@@ -1,0 +1,86 @@
+<form class="form card reveal" data-request-form action="/api/richieste" method="post" novalidate>
+  <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
+  <div class="form__grid">
+    <div class="field">
+      <label for="f-nome">Nume și prenume <abbr title="obligatoriu">*</abbr></label>
+      <input id="f-nome" name="nome" autocomplete="name" required maxlength="120">
+      <p class="field__err" id="e-nome" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-azienda">Companie <abbr title="obligatoriu">*</abbr></label>
+      <input id="f-azienda" name="azienda" autocomplete="organization" required maxlength="160">
+      <p class="field__err" id="e-azienda" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-email">Email de serviciu <abbr title="obligatoriu">*</abbr></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
+      <p class="field__err" id="e-email" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-telefono">Telefon</label>
+      <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+      <p class="field__err" id="e-telefono" role="alert"></p>
+    </div>
+    <div class="field field--full">
+      <label for="f-target">Site sau aplicație de testat <abbr title="obligatoriu">*</abbr></label>
+      <input id="f-target" name="target" type="text" inputmode="url" autocomplete="url" placeholder="www.siteultau.ro" required maxlength="300">
+      <p class="field__err" id="e-target" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-tipo">Tipul sistemului <abbr title="obligatoriu">*</abbr></label>
+      <div class="select">
+        <select id="f-tipo" name="tipo" required>
+          <option value="" selected disabled>Selectează…</option>
+          {% for (k, label) in c.target_types %}<option value="{{ k }}">{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <p class="field__err" id="e-tipo" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-servizio">Serviciul de interes</label>
+      <div class="select">
+        <select id="f-servizio" name="servizio">
+          {% for (k, label) in c.services %}<option value="{{ k }}">{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <p class="field__err" id="e-servizio" role="alert"></p>
+    </div>
+    <div class="field field--full">
+      <label for="f-messaggio">Ce te îngrijorează cel mai mult?</label>
+      <textarea id="f-messaggio" name="messaggio" rows="4" maxlength="2000" placeholder="De ex. tocmai am refăcut checkout-ul, gestionăm date ale pacienților, trebuie să ne pregătim pentru NIS2…"></textarea>
+    </div>
+    <div class="field field--hp" aria-hidden="true">
+      <label for="f-fax">Fax</label>
+      <input id="f-fax" name="fax" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="field field--full">
+      <label class="check">
+        <input type="checkbox" name="autorizzazione" id="f-autorizzazione" required>
+        <span>Declar că sunt titularul sistemului indicat sau că am autorizarea titularului pentru a solicita testul. Știu că niciun test nu va începe înainte de semnarea autorizării scrise. <abbr title="obligatoriu">*</abbr></span>
+      </label>
+      <p class="field__err" id="e-autorizzazione" role="alert"></p>
+    </div>
+    <div class="field field--full">
+      <label class="check">
+        <input type="checkbox" name="privacy" id="f-privacy" required>
+        <span>Am citit <a href="/ro/privacy" target="_blank" rel="noopener">informarea privind confidențialitatea</a> și sunt de acord cu prelucrarea datelor pentru a fi contactat. <abbr title="obligatoriu">*</abbr></span>
+      </label>
+      <p class="field__err" id="e-privacy" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="form__foot">
+    <button class="btn btn--primary btn--block" type="submit" data-submit>
+      <span data-submit-label>Trimite cererea</span><i class="btn__arrow" aria-hidden="true">→</i>
+    </button>
+    <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+    <noscript><p class="form__status is-error">Formularul necesită JavaScript. Alternativ, scrie-ne la <a href="mailto:hello@core829.net">hello@core829.net</a>.</p></noscript>
+  </div>
+
+  <div class="form__done" data-form-done hidden tabindex="-1">
+    <div class="form__done-mark">{% include "partials/mark.html" %}</div>
+    <p class="label mono">// CERERE PRIMITĂ</p>
+    <h3>Am primit. Ne ocupăm noi.</h3>
+    <p>Echipa CORE829 te va contacta la adresa de email indicată pentru a stabili perimetrul, autorizarea și oferta.</p>
+  </div>
+</form>

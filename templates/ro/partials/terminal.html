@@ -1,0 +1,18 @@
+<div class="terminal reveal" data-terminal>
+  <div class="terminal__bar">
+    <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="terminal__tabs" role="tablist" aria-label="Mod de testare">
+      <button type="button" role="tab" aria-selected="true" data-tab="esterno">Din exterior</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="login">Cu login</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="codice">Cod sursă</button>
+    </div>
+  </div>
+  <div class="terminal__body mono">
+    <p class="terminal__hint" data-term-hint>Perimetrul testului</p>
+    <pre class="terminal__code" tabindex="0"><code data-term-code></code><span class="caret" aria-hidden="true"></span></pre>
+    <div class="terminal__out" data-term-out aria-live="polite"></div>
+  </div>
+  <div hidden data-term-src="esterno" data-text="obiectiv:  https://shop.siteultau.ro&#10;mod:       black-box (ca un atacator extern)&#10;interval:  lun–vin, 22:00–06:00&#10;excluse:   /checkout/plata, atacuri DoS"></div>
+  <div hidden data-term-src="login" data-text="obiectiv:  https://app.siteultau.ro&#10;mod:       autentificat (2 utilizatori de test)&#10;roluri:    client, administrator&#10;focus:     datele altor clienți, permisiuni"></div>
+  <div hidden data-term-src="codice" data-text="obiectiv:   github.com/firmata/app&#10;mod:        white-box (cod + aplicație în staging)&#10;mediu:      https://staging.siteultau.ro&#10;lansări:    teste la fiecare pull request"></div>
+</div>

@@ -1,0 +1,18 @@
+<div class="terminal reveal" data-terminal>
+  <div class="terminal__bar">
+    <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="terminal__tabs" role="tablist" aria-label="Testmodus">
+      <button type="button" role="tab" aria-selected="true" data-tab="esterno">Von außen</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="login">Mit Login</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="codice">Quellcode</button>
+    </div>
+  </div>
+  <div class="terminal__body mono">
+    <p class="terminal__hint" data-term-hint>Testumfang</p>
+    <pre class="terminal__code" tabindex="0"><code data-term-code></code><span class="caret" aria-hidden="true"></span></pre>
+    <div class="terminal__out" data-term-out aria-live="polite"></div>
+  </div>
+  <div hidden data-term-src="esterno" data-text="ziel:      https://shop.ihreseite.de&#10;modus:     Black-Box (wie ein externer Angreifer)&#10;fenster:   Mo–Fr, 22:00–06:00&#10;ausnahmen: /checkout/zahlung, DoS-Angriffe"></div>
+  <div hidden data-term-src="login" data-text="ziel:      https://app.ihreseite.de&#10;modus:     authentifiziert (2 Testnutzer)&#10;rollen:    Kunde, Administrator&#10;fokus:     Daten anderer Kunden, Berechtigungen"></div>
+  <div hidden data-term-src="codice" data-text="ziel:       github.com/ihrefirma/app&#10;modus:      White-Box (Code + App im Staging)&#10;umgebung:   https://staging.ihreseite.de&#10;releases:   Tests bei jedem Pull Request"></div>
+</div>

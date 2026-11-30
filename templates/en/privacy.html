@@ -1,0 +1,39 @@
+{% extends "en/base.html" %}
+{% block title %}Privacy and cookies · CORE829 Cyber{% endblock %}
+{% block description %}Privacy and cookie notice for the CORE829 Cyber website of CORE829 SRL.{% endblock %}
+{% block body_class %}page-legal{% endblock %}
+{% block main %}
+<article class="section legal">
+  <div class="wrap wrap--narrow">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="{{ c.home() }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ c.name }}</span></nav>
+    <p class="label mono">// Notice</p>
+    <h1 class="display">Privacy and cookies</h1>
+    <p class="legal__meta mono">Last updated: 27 November 2026</p>
+
+    <h2>Who processes your data</h2>
+    <p>The data controller is <strong>{{ c.co.legal_name }}</strong>, {{ c.co.street }}, {{ c.co.city }}, {{ c.co.country }}, Tax ID (CUI/CIF) {{ c.co.cui }}, Trade Reg. {{ c.co.reg_com }}. For any question about your data, write to <a href="mailto:{{ c.co.email }}">{{ c.co.email }}</a>.</p>
+
+    <h2>What data we collect</h2>
+    <p>Only the data you enter in the request form: full name, company, email, phone (optional), address and type of the system to be tested, service of interest, your message and your declaration that you own the system or are authorised by its owner. We do not record your IP address together with the request.</p>
+
+    <h2>Why we use it</h2>
+    <p>To reply to your request, define the scope of the test with you and send you a proposal. The legal basis is the performance of pre-contractual measures taken at your request (Art. 6(1)(b) GDPR). We do not use this data for advertising and we do not pass it on to third parties. No test is carried out on the basis of this form: a written and signed engagement is always required.</p>
+
+    <h2>For how long</h2>
+    <p>We keep the data for as long as needed to handle the request. If you do not become a client, we delete it within 12 months of the last contact.</p>
+
+    <h2>Where it is stored</h2>
+    <p>On servers located in the European Union, managed by providers acting as processors on behalf of {{ c.co.legal_name }}, bound by a data processing agreement.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask at any time to access your data, correct it, delete it, restrict its processing, object to it or receive it in a portable format (Arts. 15–22 GDPR) by writing to <a href="mailto:{{ c.co.email }}">{{ c.co.email }}</a>. You can lodge a complaint with the Romanian supervisory authority (ANSPDCP, Bucharest) or with the authority of your country of residence.</p>
+
+    <h2>Cookies</h2>
+    <p>This website <strong>does not use cookies</strong>: no profiling, analytics or third-party cookies. The fonts are hosted on our own servers, so your visit is not shared with external services. That is why you do not see any cookie banner.</p>
+
+    <h2>Other documents</h2>
+    <p>The full CORE829 privacy policy and the terms of service are at <a href="{{ c.co.main_site }}/en/privacy-policy">core829.net/en/privacy-policy</a> and <a href="{{ c.co.main_site }}/en/termini-di-servizio">core829.net/en/termini-di-servizio</a>.</p>
+    <p>This is a translation for convenience; in case of discrepancy the Italian version prevails.</p>
+  </div>
+</article>
+{% endblock %}

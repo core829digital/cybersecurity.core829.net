@@ -1,26 +1,34 @@
 /* --------------------------------------------------------------------------
    Terminale del perimetro di test
    -------------------------------------------------------------------------- */
-const TERM = {
-  esterno: {
-    hint: "Perimetro del test · dall'esterno",
-    out: ["autorizzazione firmata", "dominio verificato (record DNS)", "6 agenti avviati nella finestra concordata"],
+const TERM = L({
+  it: {
+    esterno: { hint: "Perimetro del test · dall'esterno", out: ["autorizzazione firmata", "dominio verificato (record DNS)", "6 agenti avviati nella finestra concordata"] },
+    login: { hint: "Perimetro del test · con login", out: ["autorizzazione firmata", "utenti di test ricevuti", "7 agenti avviati su 2 ruoli"] },
+    codice: { hint: "Perimetro del test · codice sorgente", out: ["accesso in sola lettura al repository", "analisi del codice + test sull'app in staging", "test collegati alle pull request"] },
   },
-  login: {
-    hint: "Perimetro del test · con login",
-    out: ["autorizzazione firmata", "utenti di test ricevuti", "7 agenti avviati su 2 ruoli"],
+  en: {
+    esterno: { hint: "Test scope · from the outside", out: ["authorisation signed", "domain verified (DNS record)", "6 agents started in the agreed window"] },
+    login: { hint: "Test scope · with login", out: ["authorisation signed", "test users received", "7 agents started on 2 roles"] },
+    codice: { hint: "Test scope · source code", out: ["read-only access to the repository", "code analysis + tests on the staging app", "tests linked to pull requests"] },
   },
-  codice: {
-    hint: "Perimetro del test · codice sorgente",
-    out: ["accesso in sola lettura al repository", "analisi del codice + test sull'app in staging", "test collegati alle pull request"],
+  ro: {
+    esterno: { hint: "Perimetrul testului · din exterior", out: ["autorizare semnată", "domeniu verificat (înregistrare DNS)", "6 agenți porniți în intervalul stabilit"] },
+    login: { hint: "Perimetrul testului · cu login", out: ["autorizare semnată", "utilizatori de test primiți", "7 agenți porniți pe 2 roluri"] },
+    codice: { hint: "Perimetrul testului · cod sursă", out: ["acces doar în citire la repository", "analiza codului + teste pe aplicația din staging", "teste legate de pull request-uri"] },
   },
-};
+  de: {
+    esterno: { hint: "Testumfang · von außen", out: ["Beauftragung unterschrieben", "Domain verifiziert (DNS-Eintrag)", "6 Agenten im vereinbarten Zeitfenster gestartet"] },
+    login: { hint: "Testumfang · mit Login", out: ["Beauftragung unterschrieben", "Testnutzer erhalten", "7 Agenten auf 2 Rollen gestartet"] },
+    codice: { hint: "Testumfang · Quellcode", out: ["Lesezugriff auf das Repository", "Codeanalyse + Tests auf der Staging-App", "Tests mit Pull Requests verknüpft"] },
+  },
+});
 
 function highlight(code, text) {
   code.replaceChildren();
   text.split("\n").forEach((row, i) => {
     if (i) code.append(document.createTextNode("\n"));
-    const m = row.match(/^(\s*[\w-]+:)(.*)$/);
+    const m = row.match(/^(\s*[\p{L}\w-]+:)(.*)$/u);
     if (!m) { code.append(document.createTextNode(row)); return; }
     const k = document.createElement("span"); k.className = "t-tag"; k.textContent = m[1];
     const v = document.createElement("span"); v.className = "t-str"; v.textContent = m[2];

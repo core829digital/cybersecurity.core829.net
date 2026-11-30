@@ -1,0 +1,68 @@
+{% extends "en/base.html" %}
+
+{% block title %}About us · CORE829 Cyber{% endblock %}
+{% block description %}CORE829 Cyber is the security division of CORE829 SRL, a software development, marketing and digital services company working with clients across Europe.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "About us" %}
+{% let title = "We build software." %}
+{% let accent = "That is why we know how it breaks." %}
+{% let lead = "CORE829 Cyber is the security division of CORE829 SRL, a software development, marketing and digital services company." %}
+{% include "en/partials/page_head.html" %}
+
+<section class="section section--tight" aria-labelledby="story-title">
+  <div class="wrap story">
+    <div class="story__text">
+      <h2 class="display display--sm reveal" id="story-title">From building things<br><span class="accent">to putting them to the test.</span></h2>
+      <p class="reveal">CORE829 designs and develops websites, web apps, custom software, automations and servers for businesses. We work entirely online, with clients across Europe, and we are a company registered in Romania.</p>
+      <p class="reveal">Every day we see up close how vulnerabilities are born: a tight deadline, a check done only in the browser, a plugin left without updates. CORE829 Cyber was created to give businesses the same view as an attacker, with AI agents for speed and our team for judgement.</p>
+      <p class="reveal">Our main website is <a href="{{ c.co.main_site }}/en">core829.net</a>: there you will find all the group's other services.</p>
+    </div>
+    <div class="idcard card reveal" role="group" aria-label="Company details" data-spotlight>
+      <div class="idcard__mark">{% include "partials/mark.html" %}</div>
+      <p class="idcard__name">{{ c.co.legal_name }}</p>
+      <dl class="idcard__list mono">
+        <div><dt>Registered office</dt><dd>{{ c.co.street }}, {{ c.co.city }}, {{ c.co.country }}</dd></div>
+        <div><dt>Tax ID (CUI / CIF)</dt><dd>{{ c.co.cui }}</dd></div>
+        <div><dt>Trade Reg.</dt><dd>{{ c.co.reg_com }}</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{ c.co.email }}">{{ c.co.email }}</a></dd></div>
+        <div><dt>Website</dt><dd><a href="{{ c.co.main_site }}/en">core829.net</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="values-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// Our values</p>
+      <h2 class="display reveal" id="values-title">Four principles.<br><span class="accent">Even when we attack.</span></h2>
+    </div>
+    <div class="values" data-stagger>
+      <article class="value-card card reveal" data-spotlight><span class="mono">01</span><h3>Precision</h3><p>A vulnerability enters the report only if it is proven. No inflated alarms.</p></article>
+      <article class="value-card card reveal" data-spotlight><span class="mono">02</span><h3>Minimalism</h3><p>Clear reports without needless jargon: what is wrong, how serious it is, how to fix it.</p></article>
+      <article class="value-card card reveal" data-spotlight><span class="mono">03</span><h3>Enterprise quality</h3><p>International methods and standards, for small businesses too.</p></article>
+      <article class="value-card card reveal" data-spotlight><span class="mono">04</span><h3>Transparency</h3><p>Prices in writing up front, a signed scope, no testing outside the agreement.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal">// The people</p>
+      <h2 class="display display--sm reveal" id="team-title">Who is accountable<br><span class="accent">for your test.</span></h2>
+    </div>
+    <div class="people" data-stagger>
+      {% for p in c.co.people %}
+      <article class="person card reveal" data-spotlight>
+        <div class="person__avatar mono" aria-hidden="true">{{ p.initials }}</div>
+        <div><h3>{{ p.name }}</h3><p class="mono">{{ p.role }}, {{ c.co.legal_name }}</p></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "en/partials/cta.html" %}
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "ro/base.html" %}
+
+{% block title %}Servicii de penetration testing · CORE829 Cyber{% endblock %}
+{% block description %}Check-up de securitate, penetration test complet și protecție continuă pentru site-uri, magazine online, aplicații web și API-uri. Teste externe, autentificate sau pe codul sursă, cu raport și retest.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "Servicii" %}
+{% let title = "Un test pentru fiecare etapă." %}
+{% let accent = "De la check-up la protecție continuă." %}
+{% let lead = "Alege nivelul de profunzime potrivit pentru sistemul tău. În fiecare serviciu agenții AI atacă, echipa CORE829 verifică, iar tu primești dovezi și corecturi." %}
+{% include "ro/partials/page_head.html" %}
+
+<section class="section section--tight" aria-label="Lista serviciilor">
+  <div class="wrap svc-detail">
+    {% let p = c.plans[0] %}
+    <article class="svc-row reveal" id="{{ p.id }}">
+      <div class="svc-row__head">
+        <span class="svc__idx mono">01</span>
+        <h2>{{ p.name }}</h2>
+        <p class="svc__price mono">de la <b>{{ p.price }} €</b> {{ p.unit }}</p>
+      </div>
+      <div class="svc-row__body">
+        <p class="svc-row__lead">O imagine rapidă a securității site-ului tău, văzută din exterior așa cum o vede un atacator. Ideal pentru site-uri de prezentare și magazine online mici care nu au fost testate niciodată.</p>
+        <dl class="specs">
+          <div><dt>Pentru cine</dt><dd>{{ p.audience }}</dd></div>
+          <div><dt>Mod</dt><dd>Black-box: din exterior, fără credențiale</dd></div>
+          <div><dt>Acoperire</dt><dd>OWASP Top 10, configurări, componente învechite, expunerea datelor</dd></div>
+          <div><dt>Primești</dt><dd>Raport cu dovada de exploatare și corectura pentru fiecare vulnerabilitate</dd></div>
+          <div><dt>Termene</dt><dd>De obicei câteva zile de la semnarea autorizării</dd></div>
+        </dl>
+        <a class="btn btn--line" href="/ro/contatti?servizio={{ p.id }}#richiesta"><span>Solicită {{ p.name }}</span></a>
+      </div>
+    </article>
+
+    {% let p = c.plans[1] %}
+    <article class="svc-row svc-row--featured reveal" id="{{ p.id }}">
+      <div class="svc-row__head">
+        <span class="svc__idx mono">02</span>
+        <h2>{{ p.name }}</h2>
+        <p class="svc__price mono">de la <b>{{ p.price }} €</b> {{ p.unit }}</p>
+        <p class="plan__badge plan__badge--inline mono">Cel mai solicitat</p>
+      </div>
+      <div class="svc-row__body">
+        <p class="svc-row__lead">Testul aprofundat pentru cine gestionează date ale clienților, plăți sau zone private. Agenții intră și cu utilizatori de test și verifică roluri, permisiuni și logica de business.</p>
+        <dl class="specs">
+          <div><dt>Pentru cine</dt><dd>{{ p.audience }}</dd></div>
+          <div><dt>Mod</dt><dd>Black-box și autentificat (grey-box), cu utilizatori de test pe mai multe roluri</dd></div>
+          <div><dt>Acoperire</dt><dd>Aplicația web și API-urile ei, controlul accesului, sesiuni, logica de business, server și client</dd></div>
+          <div><dt>Primești</dt><dd>Raport tehnic, sinteză pentru management, apel de prezentare a rezultatelor</dd></div>
+          <div><dt>Inclus</dt><dd>Retest gratuit după corecturi, cu atestare în raport</dd></div>
+        </dl>
+        <a class="btn btn--primary" href="/ro/contatti?servizio={{ p.id }}#richiesta"><span>Solicită {{ p.name }}</span><i class="btn__arrow" aria-hidden="true">→</i></a>
+      </div>
+    </article>
+
+    {% let p = c.plans[2] %}
+    <article class="svc-row reveal" id="{{ p.id }}">
+      <div class="svc-row__head">
+        <span class="svc__idx mono">03</span>
+        <h2>{{ p.name }}</h2>
+        <p class="svc__price mono">de la <b>{{ p.price }} €</b> {{ p.unit }}</p>
+      </div>
+      <div class="svc-row__body">
+        <p class="svc-row__lead">Fiecare lansare poate deschide o breșă nouă. Cu protecția continuă agenții testează modificările importante direct din pipeline-ul tău, înainte să ajungă în producție.</p>
+        <dl class="specs">
+          <div><dt>Pentru cine</dt><dd>{{ p.audience }}</dd></div>
+          <div><dt>Mod</dt><dd>White-box: cod sursă doar în citire plus teste pe mediul de staging</dd></div>
+          <div><dt>Integrări</dt><dd>GitHub și GitLab: teste legate de pull request-uri</dd></div>
+          <div><dt>Primești</dt><dd>Semnalarea imediată a vulnerabilităților noi și un raport lunar al riscurilor</dd></div>
+          <div><dt>Suport</dt><dd>Persoană de contact CORE829 dedicată</dd></div>
+        </dl>
+        <a class="btn btn--line" href="/ro/contatti?servizio={{ p.id }}#richiesta"><span>Solicită {{ p.name }}</span></a>
+      </div>
+    </article>
+
+    <article class="svc-row reveal" id="enterprise">
+      <div class="svc-row__head">
+        <span class="svc__idx mono">04</span>
+        <h2>Enterprise</h2>
+        <p class="svc__price mono"><b>personalizat</b></p>
+      </div>
+      <div class="svc-row__body">
+        <p class="svc-row__lead">Pentru organizații cu mai multe aplicații, obligații de reglementare sau sisteme critice.</p>
+        <dl class="specs">
+          <div><dt>Perimetru</dt><dd>Mai multe aplicații, API-uri și medii, cu revizuirea codului sursă</dd></div>
+          <div><dt>Conformitate</dt><dd>Suport documentar pentru GDPR, NIS2 și auditul furnizorilor</dd></div>
+          <div><dt>Planificare</dt><dd>Teste programate pe parcursul anului și verificări manuale țintite</dd></div>
+          <div><dt>Contract</dt><dd>Personalizat, cu niveluri de serviciu stabilite</dd></div>
+        </dl>
+        <a class="btn btn--line" href="/ro/contatti?servizio=enterprise#richiesta"><span>Hai să vorbim</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section install" aria-labelledby="modes-title">
+  <div class="wrap install__grid">
+    <div class="install__copy">
+      <p class="label mono reveal" data-scramble>// Moduri de testare</p>
+      <h2 class="display reveal" id="modes-title">Din exterior, cu login<br><span class="accent">sau din cod.</span></h2>
+      <p class="section__lead reveal">Perimetrul îl decizi tu și îl scriem în autorizare: ce testăm, în ce ore și ce excludem. Agenții nu merg niciodată mai departe.</p>
+      <ul class="platforms reveal" aria-label="Sisteme testabile">
+        <li>Site-uri de prezentare</li><li>Magazine online</li><li>Aplicații web</li><li>SaaS</li><li>API REST</li><li>OpenAPI și Postman</li><li>WordPress</li><li>Repository Git</li>
+      </ul>
+    </div>
+    {% include "ro/partials/terminal.html" %}
+  </div>
+</section>
+
+<section class="section agency" aria-labelledby="agency-title">
+  <div class="wrap">
+    <div class="agency__box reveal" id="partner">
+      <div class="agency__copy">
+        <p class="label mono">// Parteneri</p>
+        <h2 class="display display--sm" id="agency-title">Ești o agenție web?<br><span class="accent">Livrează site-uri deja testate.</span></h2>
+        <p>Adaugă penetration testing-ul la proiectele și contractele tale de mentenanță. Tu păstrezi clientul, noi facem testele și îți dăm un raport de predat. Scrie-ne la <a href="mailto:partnerships@core829.net">partnerships@core829.net</a>.</p>
+      </div>
+      <ul class="agency__perks mono">
+        <li><b>Prețuri</b><span>rezervate partenerilor</span></li>
+        <li><b>Rapoarte</b><span>cu marca agenției tale</span></li>
+        <li><b>0</b><span>competențe de securitate necesare</span></li>
+      </ul>
+      <a class="btn btn--primary" href="/ro/contatti?tipo=agenzia#richiesta"><span>Devino partener</span><i class="btn__arrow" aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+
+{% include "ro/partials/cta.html" %}
+{% endblock %}

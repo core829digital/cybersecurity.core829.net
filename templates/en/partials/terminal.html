@@ -1,0 +1,18 @@
+<div class="terminal reveal" data-terminal>
+  <div class="terminal__bar">
+    <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="terminal__tabs" role="tablist" aria-label="Test mode">
+      <button type="button" role="tab" aria-selected="true" data-tab="esterno">From the outside</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="login">With login</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="codice">Source code</button>
+    </div>
+  </div>
+  <div class="terminal__body mono">
+    <p class="terminal__hint" data-term-hint>Test scope</p>
+    <pre class="terminal__code" tabindex="0"><code data-term-code></code><span class="caret" aria-hidden="true"></span></pre>
+    <div class="terminal__out" data-term-out aria-live="polite"></div>
+  </div>
+  <div hidden data-term-src="esterno" data-text="target:    https://shop.yoursite.com&#10;mode:      black-box (like an outside attacker)&#10;window:    Mon–Fri, 22:00–06:00&#10;excluded:  /checkout/payment, DoS attacks"></div>
+  <div hidden data-term-src="login" data-text="target:    https://app.yoursite.com&#10;mode:      authenticated (2 test users)&#10;roles:     customer, administrator&#10;focus:     other customers' data, permissions"></div>
+  <div hidden data-term-src="codice" data-text="target:     github.com/yourcompany/app&#10;mode:       white-box (code + app in staging)&#10;env:        https://staging.yoursite.com&#10;releases:   tests on every pull request"></div>
+</div>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI penetration testing for websites and web apps · CORE829 Cyber</title>
+  <meta name="description" content="Penetration testing of your website, online store, web app or API with AI agents: every vulnerability proven with real evidence, CVSS severity and a fix. Only with written authorisation. Data in the EU.">
+  <meta name="theme-color" content="#141416">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cyber.core829.net/en">
+  <link rel="alternate" hreflang="it" href="https://cyber.core829.net/">
+  <link rel="alternate" hreflang="en" href="https://cyber.core829.net/en">
+  <link rel="alternate" hreflang="ro" href="https://cyber.core829.net/ro">
+  <link rel="alternate" hreflang="de" href="https://cyber.core829.net/de">
+  <link rel="alternate" hreflang="x-default" href="https://cyber.core829.net/">
+  <link rel="icon" href="/assets/img/favicon.svg?v=4eec4a1a73" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/core829.css?v=4eec4a1a73">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="CORE829 Cyber">
+  <meta property="og:title" content="We attack your website. Before someone else does.">
+  <meta property="og:description" content="Penetration testing with AI agents: every vulnerability proven, with the fix ready. A CORE829 service.">
+  <meta property="og:url" content="https://cyber.core829.net/en">
+  <meta property="og:image" content="https://cyber.core829.net/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://core829.net/#org",
+        "name": "CORE829 SRL",
+        "url": "https://core829.net",
+        "email": "hello@core829.net",
+        "telephone": "+39 375 946 8881",
+        "taxID": "54616345",
+        "address": { "@type": "PostalAddress", "streetAddress": "Str. Mihai Eminescu 10", "addressLocality": "Roman", "addressCountry": "RO" },
+        "sameAs": ["https://www.instagram.com/core829.digital/", "https://www.facebook.com/profile.php?id=61578645275966", "https://www.tiktok.com/@core829digital", "https://www.youtube.com/@core829digital", "https://www.threads.com/@core829.digital", "https://www.trustpilot.com/review/core829.net"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cyber.core829.net/#site",
+        "name": "CORE829 Cyber",
+        "url": "https://cyber.core829.net/en",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://core829.net/#org" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cyber.core829.net/en" },
+          { "@type": "ListItem", "position": 2, "name": "Home", "item": "https://cyber.core829.net/en" }
+        ]
+      }
+      ,
+      {
+        "@type": "Service",
+        "name": "AI penetration testing",
+        "serviceType": "Penetration testing",
+        "url": "https://cyber.core829.net/en",
+        "provider": { "@id": "https://core829.net/#org" },
+        "areaServed": "EU",
+        "offers": [
+          { "@type": "Offer", "name": "Check-up", "price": "490", "priceCurrency": "EUR", "url": "https://cyber.core829.net/en/prezzi" },
+          { "@type": "Offer", "name": "Full pentest", "price": "1490", "priceCurrency": "EUR", "url": "https://cyber.core829.net/en/prezzi" },
+          { "@type": "Offer", "name": "Continuous protection", "price": "390", "priceCurrency": "EUR", "url": "https://cyber.core829.net/en/prezzi" }
+        ]
+      }
+
+    ]
+  }
+  </script>
+
+  <script src="/assets/js/core829.js?v=4eec4a1a73" type="module"></script>
+</head>
+<body class="page-home">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="fx-noise" aria-hidden="true"></div>
+  <div class="fx-scan" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+  <header class="nav" data-nav>
+    <div class="nav__inner wrap">
+      <a class="brand" href="/en" aria-label="CORE829 Cyber, go to home page">
+        <span class="brand__mark"><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></span>
+        <span class="brand__word">CORE829</span>
+        <span class="brand__by">Cyber</span>
+      </a>
+      <nav class="nav__links" id="menu" aria-label="Main menu" data-menu>
+        
+        <a href="/en/servizi">Services</a>
+        
+        <a href="/en/metodo">Method</a>
+        
+        <a href="/en/vulnerabilita">Vulnerabilities</a>
+        
+        <a href="/en/report">Report</a>
+        
+        <a href="/en/prezzi">Pricing</a>
+        
+        <a href="/en/chi-siamo">About us</a>
+        
+        <div class="langs mono" role="group" aria-label="Language"><a href="/" hreflang="it" lang="it" title="Italiano">it</a><a href="/en" hreflang="en" lang="en" title="English" aria-current="true">en</a><a href="/ro" hreflang="ro" lang="ro" title="Română">ro</a><a href="/de" hreflang="de" lang="de" title="Deutsch">de</a></div>
+        <a class="btn btn--sm btn--primary nav__cta" href="/en/contatti#richiesta"><span>Request a test</span></a>
+      </nav>
+      <button class="nav__toggle" type="button" aria-controls="menu" aria-expanded="false" data-menu-toggle data-label-open="Open menu" data-label-close="Close menu">
+        <span class="sr-only">Open menu</span><i></i><i></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas class="hero__canvas" data-constellation aria-hidden="true"></canvas>
+  <div class="hero__floor" aria-hidden="true"><div class="hero__grid"></div></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <p class="hud reveal">
+        <span class="hud__dot" aria-hidden="true"></span>
+        <span>CYBER://CORE829</span><span class="hud__sep" aria-hidden="true">/</span>
+        <span>LOCAL TIME <time data-clock>--:--</time></span><span class="hud__sep" aria-hidden="true">/</span>
+        <span class="hud__ok">AGENTS READY</span>
+      </p>
+      <h1 class="hero__title" id="hero-title" data-scramble>
+        We attack your&nbsp;website.<br><span class="accent">Before someone&nbsp;else does.</span>
+      </h1>
+      <p class="hero__lead reveal">
+        Penetration testing with <strong>AI agents</strong> that behave like real attackers:
+        they find the vulnerabilities in your website or app, <strong>prove them with real evidence</strong>
+        and tell you how to close them. Supervised by the <strong>CORE829</strong> team.
+      </p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--primary" href="/en/contatti#richiesta" data-magnetic><span>Request a test</span><i class="btn__arrow" aria-hidden="true">→</i></a>
+        <a class="btn btn--ghost" href="/en/metodo"><span>How it works</span></a>
+      </div>
+      <ul class="hero__trust mono reveal" aria-label="Guarantees">
+        <li>Only with written authorisation</li>
+        <li>Every vulnerability proven</li>
+        <li>Clear, actionable report</li>
+        <li>Data in the EU</li>
+      </ul>
+    </div>
+
+    <div class="hero__demo reveal">
+      <div class="demo-frame">
+        <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
+        <div class="console" data-console="ecommerce">
+  <div class="console__head">
+    <span class="console__live mono"><i class="dot" aria-hidden="true"></i> LIVE</span>
+    <div class="console__who">
+      <strong class="mono" data-console-target>shop.example.com</strong>
+      <small data-console-mode>Test campaign · black-box</small>
+    </div>
+    <span class="widget__tag mono">DEMO</span>
+  </div>
+  <div class="console__sev mono" aria-hidden="true">
+    <span class="sev sev--crit"><b data-sev="crit">0</b>Critical</span>
+    <span class="sev sev--high"><b data-sev="high">0</b>High</span>
+    <span class="sev sev--med"><b data-sev="med">0</b>Medium</span>
+    <span class="sev sev--low"><b data-sev="low">0</b>Low</span>
+  </div>
+  <div class="console__log mono" data-console-log aria-hidden="true"></div>
+  <div class="console__foot mono" aria-hidden="true">
+    <span><i class="console__spin"></i> <span data-console-agents>agents waiting</span></span>
+    <span data-console-time>00:00:00</span>
+  </div>
+  <p class="sr-only">Animated example of a penetration test campaign: the agents map the site, try the attacks and report the proven vulnerabilities with severity and proof of exploitation.</p>
+</div>
+      </div>
+      <div class="chip chip--a mono" aria-hidden="true"><b>6</b> agents in parallel</div>
+      <div class="chip chip--b mono" aria-hidden="true"><b>CVSS 9.1</b> critical</div>
+      <div class="chip chip--c mono" aria-hidden="true"><b>✓</b> proof verified</div>
+    </div>
+  </div>
+
+  <a class="hero__scroll mono" href="#valore" aria-label="Scroll to the next section"><span>SCROLL</span><i aria-hidden="true"></i></a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    
+    <span>SQL injection</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>XSS</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>IDOR</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>SSRF</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>Login bypass</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>JWT attacks</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>Business logic</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>Remote code execution</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    
+    <span>SQL injection</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>XSS</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>IDOR</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>SSRF</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>Login bypass</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>JWT attacks</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>Business logic</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    <span>Remote code execution</span><i><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></i>
+    
+  </div>
+</div>
+
+<!-- THE PROBLEM -->
+<section class="section value" id="valore" aria-labelledby="value-title">
+  <div class="wrap">
+    <p class="label mono reveal" data-scramble>// 01 — The problem</p>
+    <h2 class="display reveal" id="value-title">
+      Your website is already being tested every day. Only <span class="strike">you do it</span> <span class="accent">it isn't you</span>.
+    </h2>
+    <p class="section__lead reveal">Bots and attackers scan the web non-stop, looking for a flaw to exploit. A penetration test shows you your website through their eyes, but with your permission and to your advantage.</p>
+    <div class="stats" data-stagger>
+      <article class="stat card reveal" data-spotlight>
+        <p class="stat__num"><span data-count="10">10</span><small>/10</small></p>
+        <h3>OWASP Top 10 categories</h3>
+        <p>The ten most common families of risk in web applications, plus the business logic that scanners cannot see.</p>
+      </article>
+      <article class="stat card reveal" data-spotlight>
+        <p class="stat__num"><span data-count="100">100</span><small>%</small></p>
+        <h3>Vulnerabilities proven</h3>
+        <p>Every reported problem comes with proof of exploitation and the steps to reproduce it. No theoretical alarms.</p>
+      </article>
+      <article class="stat card reveal" data-spotlight>
+        <p class="stat__num"><span data-count="0">0</span><small>exceptions</small></p>
+        <h3>Tests without authorisation</h3>
+        <p>We do not touch any system without the owner's signature and domain verification. Ever.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="label mono reveal" data-scramble>// 02 — Services</p>
+        <h2 class="display reveal" id="svc-title">Three ways to<br><span class="accent">stay safe.</span></h2>
+      </div>
+      <a class="link-arrow mono reveal" href="/en/servizi">All services <i aria-hidden="true">→</i></a>
+    </div>
+    <div class="svc-grid" data-stagger>
+      
+      <a class="svc card reveal" href="/en/servizi#checkup" data-spotlight>
+        <span class="svc__idx mono">01</span>
+        <h3>Check-up</h3>
+        <p>Company websites and small online stores</p>
+        <p class="svc__price mono">from <b>€490</b> one-off</p>
+        <span class="svc__go mono" aria-hidden="true">Discover →</span>
+      </a>
+      
+      <a class="svc card reveal svc--featured" href="/en/servizi#completo" data-spotlight>
+        <span class="svc__idx mono">02</span>
+        <h3>Full pentest</h3>
+        <p>Online stores, web apps and SaaS platforms</p>
+        <p class="svc__price mono">from <b>€1,490</b> one-off</p>
+        <span class="svc__go mono" aria-hidden="true">Discover →</span>
+      </a>
+      
+      <a class="svc card reveal" href="/en/servizi#continuo" data-spotlight>
+        <span class="svc__idx mono">03</span>
+        <h3>Continuous protection</h3>
+        <p>Teams that release often</p>
+        <p class="svc__price mono">from <b>€390</b> /month</p>
+        <span class="svc__go mono" aria-hidden="true">Discover →</span>
+      </a>
+      
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="section how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="label mono reveal" data-scramble>// 03 — Method</p>
+        <h2 class="display reveal" id="how-title">You send a request.<br><span class="accent">We attack. With your permission.</span></h2>
+      </div>
+      <a class="link-arrow mono reveal" href="/en/metodo">The method in detail <i aria-hidden="true">→</i></a>
+    </div>
+    <ol class="steps steps--5" data-steps>
+  <li class="step reveal">
+    <span class="step__num mono">01</span>
+    <div class="step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 12h8M8 16h5"/></svg></div>
+    <h3>Request</h3>
+    <p>You tell us which site or app to test and what worries you. We reply with a scope and a quote.</p>
+  </li>
+  <li class="step reveal">
+    <span class="step__num mono">02</span>
+    <div class="step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+    <h3>Authorisation</h3>
+    <p>You sign the engagement letter, we verify that the domain is yours and we agree on test hours and limits.</p>
+  </li>
+  <li class="step reveal">
+    <span class="step__num mono">03</span>
+    <div class="step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+    <h3>Controlled attack</h3>
+    <p>The AI agents map the system and attack it in parallel, chaining flaws together as a hacker would.</p>
+  </li>
+  <li class="step reveal">
+    <span class="step__num mono">04</span>
+    <div class="step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+    <h3>Proof and report</h3>
+    <p>Every vulnerability is proven, rated by severity and delivered with its fix. The CORE829 team reviews everything.</p>
+  </li>
+  <li class="step reveal">
+    <span class="step__num mono">05</span>
+    <div class="step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
+    <h3>Retest</h3>
+    <p>After the fixes we rerun the same attacks and certify in the report that the flaws are closed.</p>
+  </li>
+</ol>
+  </div>
+</section>
+
+<!-- WHAT IT FINDS -->
+<section class="section" aria-labelledby="finds-title">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="label mono reveal" data-scramble>// 04 — What it finds</p>
+        <h2 class="display reveal" id="finds-title">The flaws an attacker<br><span class="accent">actually uses.</span></h2>
+      </div>
+      <a class="link-arrow mono reveal" href="/en/vulnerabilita">All categories <i aria-hidden="true">→</i></a>
+    </div>
+    <ul class="tagcloud" data-stagger>
+      <li class="reveal"><b>ACL</b> Other users' data accessible</li>
+      <li class="reveal"><b>INJ</b> SQL and NoSQL injection</li>
+      <li class="reveal"><b>XSS</b> Scripts run in your customers' browsers</li>
+      <li class="reveal"><b>LOGIC</b> Prices and coupons that can be tampered with</li>
+      <li class="reveal"><b>AUTH</b> Login and tokens that can be bypassed</li>
+      <li class="reveal"><b>SSRF</b> The server turned against itself</li>
+      <li class="reveal"><b>API</b> Unprotected endpoints</li>
+      <li class="reveal"><b>CONFIG</b> Services exposed by mistake</li>
+    </ul>
+  </div>
+</section>
+
+<!-- REPORT + RULES -->
+<section class="section" aria-labelledby="proof-title">
+  <div class="wrap duo">
+    <article class="card duo__card reveal" data-spotlight>
+      <p class="card__kicker mono">// 05 — The report</p>
+      <h2 class="duo__title" id="proof-title">Proof, priorities and fixes.</h2>
+      <div class="finding finding--static finding--compact">
+        <div class="finding__top"><span class="sev-pill sev-pill--crit mono">CRITICAL · CVSS 9.1</span><span class="mono finding__id">VULN-003</span></div>
+        <h3>The cart price can be changed from the browser</h3>
+        <pre class="finding__poc mono">POST /api/cart/confirm
+{ "product": 4471, <mark>"price": 0.01</mark> }
+→ 200 OK · order created at €0.01</pre>
+      </div>
+      <a class="link-arrow mono" href="/en/report">What the report looks like <i aria-hidden="true">→</i></a>
+    </article>
+    <article class="card duo__card reveal" data-spotlight>
+      <p class="card__kicker mono">// 06 — Rules of engagement</p>
+      <h2 class="duo__title">Hackers, yes. Outlaws, never.</h2>
+      <ul class="checks checks--compact">
+        <li><b>Written authorisation</b> signed by the owner, always.</li>
+        <li><b>Verified domain</b> via a DNS record or a file on the server.</li>
+        <li><b>Non-destructive tests</b>, at the times you choose.</li>
+        <li><b>Confidentiality</b>: signed agreement and encrypted reports.</li>
+      </ul>
+      <a class="link-arrow mono" href="/en/conformita">Compliance, GDPR and NIS2 <i aria-hidden="true">→</i></a>
+    </article>
+  </div>
+</section>
+
+<section class="section cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-band__box reveal">
+      <div class="cta-band__scan" aria-hidden="true"></div>
+      <div>
+        <p class="label mono">// Next step</p>
+        <h2 class="display display--sm" id="cta-title">Find your weak spots<br><span class="accent">before anyone else.</span></h2>
+        <p>We reply within 24–48 business hours with scope, timing and a quote. No test starts without your signed authorisation.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--primary" href="/en/contatti#richiesta" data-magnetic><span>Request a test</span><i class="btn__arrow" aria-hidden="true">→</i></a>
+        <a class="btn btn--ghost" href="https://bookings.core829.net/book/intro-call?lang=en&#38;service=cybersecurity" rel="noopener" target="_blank"><span>Book a call</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__giant" aria-hidden="true">CYBER</div>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand brand--lg" href="/en" aria-label="CORE829 Cyber">
+            <span class="brand__mark"><svg class="mark" viewBox="0 0 1022 692" aria-hidden="true" focusable="false"><path d="M464.805 29.531A331 346 0 1 0 629.059 195.526A14 14 0 0 0 609.015 189.485A166 180 0 0 0 525 346A194 208 0 1 1 377.278 144.005A14 14 0 0 0 392.621 138.032A359 374 0 0 1 467.853 53.027A14 14 0 0 0 464.805 29.531Z"/><path d="M557.195 662.469A331 346 0 1 0 392.941 496.474A14 14 0 0 0 412.985 502.515A166 180 0 0 0 497 346A194 208 0 1 1 644.722 547.995A14 14 0 0 0 629.379 553.968A359 374 0 0 1 554.147 638.973A14 14 0 0 0 557.195 662.469Z"/></svg></span>
+            <span class="brand__word">CORE829</span>
+            <span class="brand__by">Cyber</span>
+          </a>
+          <p>Penetration testing with AI agents for websites, online stores, web apps and APIs. The security division of <a href="https://core829.net">core829.net</a>.</p>
+          <p class="footer__payoff">Complexity made simple.</p>
+          <ul class="footer__social" aria-label="Social">
+            <li><a href="https://www.instagram.com/core829.digital/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61578645275966" rel="noopener" target="_blank">Facebook</a></li><li><a href="https://www.tiktok.com/@core829digital" rel="noopener" target="_blank">TikTok</a></li><li><a href="https://www.youtube.com/@core829digital" rel="noopener" target="_blank">YouTube</a></li><li><a href="https://www.threads.com/@core829.digital" rel="noopener" target="_blank">Threads</a></li><li><a href="https://www.trustpilot.com/review/core829.net" rel="noopener" target="_blank">Trustpilot</a></li>
+          </ul>
+        </div>
+        <nav class="footer__col" aria-label="Service">
+          <h2>Service</h2>
+          <a href="/en/servizi">Services</a>
+          <a href="/en/metodo">Method</a>
+          <a href="/en/vulnerabilita">Vulnerabilities</a>
+          <a href="/en/report">The report</a>
+          <a href="/en/prezzi">Pricing</a>
+          <a href="/en/faq">FAQ</a>
+        </nav>
+        <nav class="footer__col" aria-label="Company">
+          <h2>Company</h2>
+          <a href="/en/chi-siamo">About us</a>
+          <a href="/en/conformita">Compliance and rules</a>
+          <a href="/en/contatti">Contact</a>
+          <a href="https://core829.net">core829.net ↗</a>
+          <a href="https://portal.core829.net" rel="noopener">Client area ↗</a>
+          <a href="/en/privacy">Privacy and cookies</a>
+        </nav>
+        <div class="footer__col">
+          <h2>Contact</h2>
+          <a href="mailto:hello@core829.net">hello@core829.net</a>
+          <a href="tel:+393759468881">+39 375 946 8881 <small>Italy</small></a><a href="tel:+40766668482">+40 766 668 482 <small>Romania</small></a>
+          <a href="https://wa.me/40766231632" rel="noopener" target="_blank">WhatsApp +40 766 231 632</a>
+          <p><strong>CORE829 SRL</strong><br>Str. Mihai Eminescu 10<br>Roman, Romania</p>
+          <p class="mono">CUI/CIF 54616345<br>Reg. Com. J2026029428009</p>
+        </div>
+      </div>
+      <div class="footer__bar mono">
+        <span>© 2026 CORE829 SRL. All rights reserved.</span>
+        <span>We only test systems with the owner's written authorisation.</span>
+        <span class="langs langs--footer" role="group" aria-label="Language"><a href="/" hreflang="it" lang="it">Italiano</a><a href="/en" hreflang="en" lang="en" aria-current="true">English</a><a href="/ro" hreflang="ro" lang="ro">Română</a><a href="/de" hreflang="de" lang="de">Deutsch</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

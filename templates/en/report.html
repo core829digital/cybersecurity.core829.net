@@ -1,0 +1,113 @@
+{% extends "en/base.html" %}
+
+{% block title %}The penetration test report · CORE829 Cyber{% endblock %}
+{% block description %}What the CORE829 report looks like: proof of exploitation for every vulnerability, CVSS severity, ready fix, management summary and retest certificate. Delivered encrypted.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "The report" %}
+{% let title = "Not a list of alarms." %}
+{% let accent = "Proof, priorities and fixes." %}
+{% let lead = "The report is written to be used: your developers know what to fix and how, management knows how serious it is and where to start." %}
+{% include "en/partials/page_head.html" %}
+
+<section class="section section--tight" aria-labelledby="sample-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="sample-title">Sample report</h2>
+    <div class="bento">
+      <article class="card bento__a reveal" data-spotlight>
+        <p class="card__kicker mono">Sample vulnerability from the report</p>
+        <div class="finding finding--static">
+          <div class="finding__top"><span class="sev-pill sev-pill--crit mono">CRITICAL · CVSS 9.1</span><span class="mono finding__id">VULN-003</span></div>
+          <h3>The cart price can be changed from the browser</h3>
+          <p>The server accepts the price sent by the browser instead of recalculating it. Anyone can buy any product for €0.01.</p>
+          <p class="finding__label mono">Proof of exploitation</p>
+          <pre class="finding__poc mono">POST /api/cart/confirm
+{ "product": 4471, "quantity": 1, <mark>"price": 0.01</mark> }
+
+→ 200 OK · order #10582 created at €0.01</pre>
+          <p class="finding__label mono">Fix</p>
+          <p>Always recalculate price and total on the server from the catalogue, ignoring the values sent by the client.</p>
+        </div>
+      </article>
+
+      <article class="card bento__b reveal" data-spotlight>
+        <p class="card__kicker mono">Priority</p>
+        <h3>You know where to start</h3>
+        <p>Every vulnerability has a CVSS score and a remediation priority.</p>
+        <div class="sevbars mono" aria-hidden="true">
+          <p><span>Critical</span><i class="sevbars__bar sevbars__bar--crit"></i><b>1</b></p>
+          <p><span>High</span><i class="sevbars__bar sevbars__bar--high"></i><b>2</b></p>
+          <p><span>Medium</span><i class="sevbars__bar sevbars__bar--med"></i><b>4</b></p>
+          <p><span>Low</span><i class="sevbars__bar sevbars__bar--low"></i><b>6</b></p>
+        </div>
+        <p class="bars__note mono">Example</p>
+      </article>
+
+      <article class="card bento__c reveal" data-spotlight>
+        <p class="card__kicker mono">Fix</p>
+        <h3>The solution, already written</h3>
+        <pre class="diff mono" aria-hidden="true"><span class="diff__del">- total = req.body.price</span>
+<span class="diff__add">+ total = catalogue.price(id)</span>
+<span class="diff__add">+   * quantity</span></pre>
+      </article>
+
+      <article class="card bento__d reveal" data-spotlight>
+        <p class="card__kicker mono">Retest</p>
+        <h3>We verify it is closed</h3>
+        <p>After the fixes we repeat the same attacks.</p>
+        <div class="handoff mono" aria-hidden="true"><span>VULNERABLE</span><i></i><span>CLOSED</span></div>
+      </article>
+
+      <article class="card bento__e reveal" data-spotlight>
+        <p class="card__kicker mono">Two levels</p>
+        <h3>For developers and for management</h3>
+        <p>A technical report with proof and fixes, and a clear summary for those who decide on timing and budget.</p>
+      </article>
+
+      <article class="card bento__f reveal" data-spotlight>
+        <p class="card__kicker mono">Releases</p>
+        <h3>Still safe after the next update</h3>
+        <p>With continuous protection the agents test every important release, straight from your pipeline on GitHub or GitLab.</p>
+        <div class="pipe mono" aria-hidden="true"><span>commit</span><i></i><span>build</span><i></i><span class="pipe__sec">security test</span><i></i><span>release</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sev-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// Severity scale</p>
+      <h2 class="display reveal" id="sev-title">Four levels,<br><span class="accent">one international standard.</span></h2>
+      <p class="section__lead reveal">We use the CVSS score, from 0 to 10, and translate it into a concrete priority for your business.</p>
+    </div>
+    <div class="sevscale" data-stagger>
+      <div class="sevscale__item sevscale__item--crit reveal"><span class="mono">9.0 – 10.0</span><h3>Critical</h3><p>Exploitable right away, with serious damage. Fix it first, even if it means pausing a feature.</p></div>
+      <div class="sevscale__item sevscale__item--high reveal"><span class="mono">7.0 – 8.9</span><h3>High</h3><p>A concrete risk to data or money. Fix it in the following days.</p></div>
+      <div class="sevscale__item sevscale__item--med reveal"><span class="mono">4.0 – 6.9</span><h3>Medium</h3><p>Exploitable under specific conditions. Plan it for the next release.</p></div>
+      <div class="sevscale__item sevscale__item--low reveal"><span class="mono">0.1 – 3.9</span><h3>Low</h3><p>Limited impact or recommended hardening. Include it in maintenance.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="toc-title">
+  <div class="wrap toc">
+    <div>
+      <p class="label mono reveal">// Report contents</p>
+      <h2 class="display display--sm reveal" id="toc-title">What it contains,<br><span class="accent">page by page.</span></h2>
+      <p class="section__lead reveal">Delivered as an encrypted PDF only to the contacts you name, with a call to present the results.</p>
+    </div>
+    <ol class="toc__list mono" data-stagger>
+      <li class="reveal"><span>01</span>Management summary</li>
+      <li class="reveal"><span>02</span>Scope, dates and authorisation</li>
+      <li class="reveal"><span>03</span>Methodology and references</li>
+      <li class="reveal"><span>04</span>Risk summary by severity</li>
+      <li class="reveal"><span>05</span>Vulnerabilities: description, proof, impact</li>
+      <li class="reveal"><span>06</span>Recommended fixes</li>
+      <li class="reveal"><span>07</span>Retest certificate</li>
+    </ol>
+  </div>
+</section>
+
+{% include "en/partials/cta.html" %}
+{% endblock %}

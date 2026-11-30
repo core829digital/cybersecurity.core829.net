@@ -15,8 +15,9 @@ pub struct Plan {
 
 impl Plan {
     /// Prezzo numerico senza separatori delle migliaia, per i dati strutturati (es. "1490").
+    /// Il separatore cambia con la lingua ("1.490", "1,490"): si tolgono entrambi.
     pub fn price_value(&self) -> String {
-        self.price.replace('.', "")
+        self.price.replace(['.', ','], "")
     }
 }
 

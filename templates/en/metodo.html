@@ -1,0 +1,87 @@
+{% extends "en/base.html" %}
+
+{% block title %}The method: how AI penetration testing works · CORE829 Cyber{% endblock %}
+{% block description %}Request, authorisation, controlled attack with AI agents, report with proof and retest. How we work, what we need from you and what you receive at each stage.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "Method" %}
+{% let title = "Five stages." %}
+{% let accent = "No surprises." %}
+{% let lead = "A clear process from start to finish: you always know what we are doing, what we need from you and what you will receive." %}
+{% include "en/partials/page_head.html" %}
+
+<section class="section section--tight how" aria-labelledby="steps-title">
+  <div class="wrap"><h2 class="sr-only" id="steps-title">The stages at a glance</h2>{% include "en/partials/steps.html" %}</div>
+</section>
+
+<section class="section" aria-labelledby="phases-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// Stage by stage</p>
+      <h2 class="display reveal" id="phases-title">What happens,<br><span class="accent">and what we need from you.</span></h2>
+    </div>
+    <ol class="phases">
+      <li class="phase reveal">
+        <span class="phase__n mono">01</span>
+        <div><h3>Request and scope</h3><p>You fill in the form or write to us. We look at the system from the outside, without touching it, and propose what to test, in which mode and how long it will take.</p></div>
+        <dl class="phase__meta mono"><div><dt>From you</dt><dd>System address and goals</dd></div><div><dt>You receive</dt><dd>Scope and quote</dd></div></dl>
+      </li>
+      <li class="phase reveal">
+        <span class="phase__n mono">02</span>
+        <div><h3>Authorisation and verification</h3><p>You sign the engagement letter with scope, time windows and exclusions, plus a non-disclosure agreement. We verify that the domain is yours with a DNS record or a file on the server.</p></div>
+        <dl class="phase__meta mono"><div><dt>From you</dt><dd>Signature and domain verification</dd></div><div><dt>You receive</dt><dd>Confirmed start date</dd></div></dl>
+      </li>
+      <li class="phase reveal">
+        <span class="phase__n mono">03</span>
+        <div><h3>Controlled attack</h3><p>The AI agents map the attack surface and work in parallel, each with its own speciality. They share their findings and try to chain flaws together, as a real attacker would, always within the signed scope.</p></div>
+        <dl class="phase__meta mono"><div><dt>From you</dt><dd>Test users, if planned</dd></div><div><dt>You receive</dt><dd>An immediate alert if we find a critical flaw</dd></div></dl>
+      </li>
+      <li class="phase reveal">
+        <span class="phase__n mono">04</span>
+        <div><h3>Validation and report</h3><p>A vulnerability enters the report only if the agents can actually exploit it. The CORE829 team reviews every result, removes false positives and writes priorities and fixes.</p></div>
+        <dl class="phase__meta mono"><div><dt>From you</dt><dd>One hour for the presentation call</dd></div><div><dt>You receive</dt><dd>Technical report and management summary</dd></div></dl>
+      </li>
+      <li class="phase reveal">
+        <span class="phase__n mono">05</span>
+        <div><h3>Fix and retest</h3><p>Your developers apply the fixes, with our support if needed. Then we repeat the same attacks and certify in the report which flaws are closed.</p></div>
+        <dl class="phase__meta mono"><div><dt>From you</dt><dd>The fixes applied</dd></div><div><dt>You receive</dt><dd>Retest certificate</dd></div></dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="agents-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// The team</p>
+      <h2 class="display reveal" id="agents-title">Specialised agents.<br><span class="accent">Human direction.</span></h2>
+      <p class="section__lead reveal">Each agent has a precise task and its own tools: a proxy to intercept traffic, an automated browser, a terminal and an isolated environment to write proofs of exploitation.</p>
+    </div>
+    <div class="agents" data-stagger>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">RECON</p><h3>Reconnaissance</h3><p>Maps pages, endpoints, parameters, technologies and subdomains: everything that can be attacked.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">INJ</p><h3>Injections</h3><p>Tries SQL, NoSQL, system commands and templates on every input that reaches the server.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">ACL</p><h3>Access control</h3><p>Looks for other users' data, obtainable privileges and reachable restricted functions.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">XSS</p><h3>Client side</h3><p>Uses a real browser to verify XSS, CSRF and clickjacking as one of your customers would experience them.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">LOGIC</p><h3>Business logic</h3><p>Reasons about how your service works: cart, coupons, payments, mandatory steps.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">API</p><h3>APIs</h3><p>Reads OpenAPI specs and Postman collections and tests authentication, protected fields and limits.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">PoC</p><h3>Validation</h3><p>Reproduces every finding with a working proof of exploitation. No proof, no report.</p></article>
+      <article class="agent card reveal agent--human" data-spotlight><p class="agent__id mono">CORE829</p><h3>Human review</h3><p>The team checks every result, assesses the real impact on your business and signs the report.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="std-title">
+  <div class="wrap">
+    <div class="standards reveal">
+      <h2 class="mono" id="std-title">References</h2>
+      <ul>
+        <li><b>OWASP Top 10</b><span>The ten most common risk categories in web applications</span></li>
+        <li><b>OWASP WSTG</b><span>The reference guide for web security testing</span></li>
+        <li><b>CVSS</b><span>The international standard for measuring the severity of a vulnerability</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% include "en/partials/cta.html" %}
+{% endblock %}

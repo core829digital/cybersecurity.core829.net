@@ -1,0 +1,113 @@
+{% extends "ro/base.html" %}
+
+{% block title %}Raportul de penetration test · CORE829 Cyber{% endblock %}
+{% block description %}Cum arată raportul CORE829: dovadă de exploatare pentru fiecare vulnerabilitate, gravitate CVSS, corectură pregătită, sinteză pentru management și atestare de retest. Livrat criptat.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "Raportul" %}
+{% let title = "Nu o listă de alarme." %}
+{% let accent = "Dovezi, priorități și soluții." %}
+{% let lead = "Raportul este scris pentru a fi folosit: dezvoltatorii tăi știu ce să corecteze și cum, managementul știe cât de grav este și de unde să înceapă." %}
+{% include "ro/partials/page_head.html" %}
+
+<section class="section section--tight" aria-labelledby="sample-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="sample-title">Exemplu de raport</h2>
+    <div class="bento">
+      <article class="card bento__a reveal" data-spotlight>
+        <p class="card__kicker mono">Exemplu de vulnerabilitate din raport</p>
+        <div class="finding finding--static">
+          <div class="finding__top"><span class="sev-pill sev-pill--crit mono">CRITICĂ · CVSS 9.1</span><span class="mono finding__id">VULN-003</span></div>
+          <h3>Prețul din coș poate fi modificat din browser</h3>
+          <p>Serverul acceptă prețul trimis de browser în loc să-l recalculeze. Oricine poate cumpăra orice produs cu 0,01 €.</p>
+          <p class="finding__label mono">Dovadă de exploatare</p>
+          <pre class="finding__poc mono">POST /api/cos/confirma
+{ "produs": 4471, "cantitate": 1, <mark>"pret": 0.01</mark> }
+
+→ 200 OK · comanda #10582 creată la 0,01 €</pre>
+          <p class="finding__label mono">Corectură</p>
+          <p>Recalculează mereu prețul și totalul pe server pornind de la catalog, ignorând valorile trimise de client.</p>
+        </div>
+      </article>
+
+      <article class="card bento__b reveal" data-spotlight>
+        <p class="card__kicker mono">Prioritate</p>
+        <h3>Știi de unde să începi</h3>
+        <p>Fiecare vulnerabilitate are un scor CVSS și o prioritate de intervenție.</p>
+        <div class="sevbars mono" aria-hidden="true">
+          <p><span>Critică</span><i class="sevbars__bar sevbars__bar--crit"></i><b>1</b></p>
+          <p><span>Ridicată</span><i class="sevbars__bar sevbars__bar--high"></i><b>2</b></p>
+          <p><span>Medie</span><i class="sevbars__bar sevbars__bar--med"></i><b>4</b></p>
+          <p><span>Scăzută</span><i class="sevbars__bar sevbars__bar--low"></i><b>6</b></p>
+        </div>
+        <p class="bars__note mono">Exemplu</p>
+      </article>
+
+      <article class="card bento__c reveal" data-spotlight>
+        <p class="card__kicker mono">Corectură</p>
+        <h3>Soluția, deja scrisă</h3>
+        <pre class="diff mono" aria-hidden="true"><span class="diff__del">- total = req.body.pret</span>
+<span class="diff__add">+ total = catalog.pret(id)</span>
+<span class="diff__add">+   * cantitate</span></pre>
+      </article>
+
+      <article class="card bento__d reveal" data-spotlight>
+        <p class="card__kicker mono">Retest</p>
+        <h3>Verificăm că s-a închis</h3>
+        <p>După corecturi repetăm aceleași atacuri.</p>
+        <div class="handoff mono" aria-hidden="true"><span>VULNERABIL</span><i></i><span>ÎNCHIS</span></div>
+      </article>
+
+      <article class="card bento__e reveal" data-spotlight>
+        <p class="card__kicker mono">Două niveluri</p>
+        <h3>Pentru dezvoltatori și pentru management</h3>
+        <p>Un raport tehnic cu dovezi și corecturi și o sinteză clară pentru cine decide termenele și bugetul.</p>
+      </article>
+
+      <article class="card bento__f reveal" data-spotlight>
+        <p class="card__kicker mono">Lansări</p>
+        <h3>În siguranță și după următoarea actualizare</h3>
+        <p>Cu protecția continuă agenții testează fiecare lansare importantă, direct din pipeline-ul tău pe GitHub sau GitLab.</p>
+        <div class="pipe mono" aria-hidden="true"><span>commit</span><i></i><span>build</span><i></i><span class="pipe__sec">test de securitate</span><i></i><span>lansare</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sev-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// Scara de gravitate</p>
+      <h2 class="display reveal" id="sev-title">Patru niveluri,<br><span class="accent">un standard internațional.</span></h2>
+      <p class="section__lead reveal">Folosim scorul CVSS, de la 0 la 10, și îl traducem într-o prioritate concretă pentru afacerea ta.</p>
+    </div>
+    <div class="sevscale" data-stagger>
+      <div class="sevscale__item sevscale__item--crit reveal"><span class="mono">9.0 – 10.0</span><h3>Critică</h3><p>Exploatabilă imediat, cu daune grave. De corectat înainte de orice, chiar oprind o funcție.</p></div>
+      <div class="sevscale__item sevscale__item--high reveal"><span class="mono">7.0 – 8.9</span><h3>Ridicată</h3><p>Risc concret pentru date sau bani. De corectat în zilele următoare.</p></div>
+      <div class="sevscale__item sevscale__item--med reveal"><span class="mono">4.0 – 6.9</span><h3>Medie</h3><p>Exploatabilă în condiții speciale. De planificat în următoarea lansare.</p></div>
+      <div class="sevscale__item sevscale__item--low reveal"><span class="mono">0.1 – 3.9</span><h3>Scăzută</h3><p>Impact limitat sau consolidare recomandată. De inclus în mentenanță.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="toc-title">
+  <div class="wrap toc">
+    <div>
+      <p class="label mono reveal">// Cuprinsul raportului</p>
+      <h2 class="display display--sm reveal" id="toc-title">Ce conține,<br><span class="accent">pagină cu pagină.</span></h2>
+      <p class="section__lead reveal">Livrat ca PDF criptat doar persoanelor de contact indicate de tine, cu un apel de prezentare a rezultatelor.</p>
+    </div>
+    <ol class="toc__list mono" data-stagger>
+      <li class="reveal"><span>01</span>Sinteză pentru management</li>
+      <li class="reveal"><span>02</span>Perimetru, date și autorizare</li>
+      <li class="reveal"><span>03</span>Metodologie și referințe</li>
+      <li class="reveal"><span>04</span>Rezumatul riscurilor după gravitate</li>
+      <li class="reveal"><span>05</span>Vulnerabilități: descriere, dovadă, impact</li>
+      <li class="reveal"><span>06</span>Corecturi recomandate</li>
+      <li class="reveal"><span>07</span>Atestarea retestului</li>
+    </ol>
+  </div>
+</section>
+
+{% include "ro/partials/cta.html" %}
+{% endblock %}

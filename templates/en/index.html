@@ -1,0 +1,205 @@
+{% extends "en/base.html" %}
+
+{% block title %}AI penetration testing for websites and web apps · CORE829 Cyber{% endblock %}
+{% block description %}Penetration testing of your website, online store, web app or API with AI agents: every vulnerability proven with real evidence, CVSS severity and a fix. Only with written authorisation. Data in the EU.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block jsonld %},
+      {
+        "@type": "Service",
+        "name": "AI penetration testing",
+        "serviceType": "Penetration testing",
+        "url": "{{ c.site_url }}/en",
+        "provider": { "@id": "{{ c.co.main_site }}/#org" },
+        "areaServed": "EU",
+        "offers": [{% for p in c.plans %}
+          { "@type": "Offer", "name": "{{ p.name }}", "price": "{{ p.price_value() }}", "priceCurrency": "EUR", "url": "{{ c.site_url }}/en/prezzi" }{% if !loop.last %},{% endif %}{% endfor %}
+        ]
+      }
+{% endblock %}
+
+{% block main %}
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas class="hero__canvas" data-constellation aria-hidden="true"></canvas>
+  <div class="hero__floor" aria-hidden="true"><div class="hero__grid"></div></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <p class="hud reveal">
+        <span class="hud__dot" aria-hidden="true"></span>
+        <span>CYBER://CORE829</span><span class="hud__sep" aria-hidden="true">/</span>
+        <span>LOCAL TIME <time data-clock>--:--</time></span><span class="hud__sep" aria-hidden="true">/</span>
+        <span class="hud__ok">AGENTS READY</span>
+      </p>
+      <h1 class="hero__title" id="hero-title" data-scramble>
+        We attack your&nbsp;website.<br><span class="accent">Before someone&nbsp;else does.</span>
+      </h1>
+      <p class="hero__lead reveal">
+        Penetration testing with <strong>AI agents</strong> that behave like real attackers:
+        they find the vulnerabilities in your website or app, <strong>prove them with real evidence</strong>
+        and tell you how to close them. Supervised by the <strong>CORE829</strong> team.
+      </p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--primary" href="/en/contatti#richiesta" data-magnetic><span>Request a test</span><i class="btn__arrow" aria-hidden="true">→</i></a>
+        <a class="btn btn--ghost" href="/en/metodo"><span>How it works</span></a>
+      </div>
+      <ul class="hero__trust mono reveal" aria-label="Guarantees">
+        <li>Only with written authorisation</li>
+        <li>Every vulnerability proven</li>
+        <li>Clear, actionable report</li>
+        <li>Data in the EU</li>
+      </ul>
+    </div>
+
+    <div class="hero__demo reveal">
+      <div class="demo-frame">
+        <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
+        {% include "en/partials/console.html" %}
+      </div>
+      <div class="chip chip--a mono" aria-hidden="true"><b>6</b> agents in parallel</div>
+      <div class="chip chip--b mono" aria-hidden="true"><b>CVSS 9.1</b> critical</div>
+      <div class="chip chip--c mono" aria-hidden="true"><b>✓</b> proof verified</div>
+    </div>
+  </div>
+
+  <a class="hero__scroll mono" href="#valore" aria-label="Scroll to the next section"><span>SCROLL</span><i aria-hidden="true"></i></a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {% for _ in 0..2 %}
+    <span>SQL injection</span><i>{% include "partials/mark.html" %}</i>
+    <span>XSS</span><i>{% include "partials/mark.html" %}</i>
+    <span>IDOR</span><i>{% include "partials/mark.html" %}</i>
+    <span>SSRF</span><i>{% include "partials/mark.html" %}</i>
+    <span>Login bypass</span><i>{% include "partials/mark.html" %}</i>
+    <span>JWT attacks</span><i>{% include "partials/mark.html" %}</i>
+    <span>Business logic</span><i>{% include "partials/mark.html" %}</i>
+    <span>Remote code execution</span><i>{% include "partials/mark.html" %}</i>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- THE PROBLEM -->
+<section class="section value" id="valore" aria-labelledby="value-title">
+  <div class="wrap">
+    <p class="label mono reveal" data-scramble>// 01 — The problem</p>
+    <h2 class="display reveal" id="value-title">
+      Your website is already being tested every day. Only <span class="strike">you do it</span> <span class="accent">it isn't you</span>.
+    </h2>
+    <p class="section__lead reveal">Bots and attackers scan the web non-stop, looking for a flaw to exploit. A penetration test shows you your website through their eyes, but with your permission and to your advantage.</p>
+    <div class="stats" data-stagger>
+      <article class="stat card reveal" data-spotlight>
+        <p class="stat__num"><span data-count="10">10</span><small>/10</small></p>
+        <h3>OWASP Top 10 categories</h3>
+        <p>The ten most common families of risk in web applications, plus the business logic that scanners cannot see.</p>
+      </article>
+      <article class="stat card reveal" data-spotlight>
+        <p class="stat__num"><span data-count="100">100</span><small>%</small></p>
+        <h3>Vulnerabilities proven</h3>
+        <p>Every reported problem comes with proof of exploitation and the steps to reproduce it. No theoretical alarms.</p>
+      </article>
+      <article class="stat card reveal" data-spotlight>
+        <p class="stat__num"><span data-count="0">0</span><small>exceptions</small></p>
+        <h3>Tests without authorisation</h3>
+        <p>We do not touch any system without the owner's signature and domain verification. Ever.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="label mono reveal" data-scramble>// 02 — Services</p>
+        <h2 class="display reveal" id="svc-title">Three ways to<br><span class="accent">stay safe.</span></h2>
+      </div>
+      <a class="link-arrow mono reveal" href="/en/servizi">All services <i aria-hidden="true">→</i></a>
+    </div>
+    <div class="svc-grid" data-stagger>
+      {% for p in c.plans %}
+      <a class="svc card reveal{% if p.featured %} svc--featured{% endif %}" href="/en/servizi#{{ p.id }}" data-spotlight>
+        <span class="svc__idx mono">0{{ loop.index }}</span>
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.audience }}</p>
+        <p class="svc__price mono">from <b>€{{ p.price }}</b> {{ p.unit }}</p>
+        <span class="svc__go mono" aria-hidden="true">Discover →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="section how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="label mono reveal" data-scramble>// 03 — Method</p>
+        <h2 class="display reveal" id="how-title">You send a request.<br><span class="accent">We attack. With your permission.</span></h2>
+      </div>
+      <a class="link-arrow mono reveal" href="/en/metodo">The method in detail <i aria-hidden="true">→</i></a>
+    </div>
+    {% include "en/partials/steps.html" %}
+  </div>
+</section>
+
+<!-- WHAT IT FINDS -->
+<section class="section" aria-labelledby="finds-title">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="label mono reveal" data-scramble>// 04 — What it finds</p>
+        <h2 class="display reveal" id="finds-title">The flaws an attacker<br><span class="accent">actually uses.</span></h2>
+      </div>
+      <a class="link-arrow mono reveal" href="/en/vulnerabilita">All categories <i aria-hidden="true">→</i></a>
+    </div>
+    <ul class="tagcloud" data-stagger>
+      <li class="reveal"><b>ACL</b> Other users' data accessible</li>
+      <li class="reveal"><b>INJ</b> SQL and NoSQL injection</li>
+      <li class="reveal"><b>XSS</b> Scripts run in your customers' browsers</li>
+      <li class="reveal"><b>LOGIC</b> Prices and coupons that can be tampered with</li>
+      <li class="reveal"><b>AUTH</b> Login and tokens that can be bypassed</li>
+      <li class="reveal"><b>SSRF</b> The server turned against itself</li>
+      <li class="reveal"><b>API</b> Unprotected endpoints</li>
+      <li class="reveal"><b>CONFIG</b> Services exposed by mistake</li>
+    </ul>
+  </div>
+</section>
+
+<!-- REPORT + RULES -->
+<section class="section" aria-labelledby="proof-title">
+  <div class="wrap duo">
+    <article class="card duo__card reveal" data-spotlight>
+      <p class="card__kicker mono">// 05 — The report</p>
+      <h2 class="duo__title" id="proof-title">Proof, priorities and fixes.</h2>
+      <div class="finding finding--static finding--compact">
+        <div class="finding__top"><span class="sev-pill sev-pill--crit mono">CRITICAL · CVSS 9.1</span><span class="mono finding__id">VULN-003</span></div>
+        <h3>The cart price can be changed from the browser</h3>
+        <pre class="finding__poc mono">POST /api/cart/confirm
+{ "product": 4471, <mark>"price": 0.01</mark> }
+→ 200 OK · order created at €0.01</pre>
+      </div>
+      <a class="link-arrow mono" href="/en/report">What the report looks like <i aria-hidden="true">→</i></a>
+    </article>
+    <article class="card duo__card reveal" data-spotlight>
+      <p class="card__kicker mono">// 06 — Rules of engagement</p>
+      <h2 class="duo__title">Hackers, yes. Outlaws, never.</h2>
+      <ul class="checks checks--compact">
+        <li><b>Written authorisation</b> signed by the owner, always.</li>
+        <li><b>Verified domain</b> via a DNS record or a file on the server.</li>
+        <li><b>Non-destructive tests</b>, at the times you choose.</li>
+        <li><b>Confidentiality</b>: signed agreement and encrypted reports.</li>
+      </ul>
+      <a class="link-arrow mono" href="/en/conformita">Compliance, GDPR and NIS2 <i aria-hidden="true">→</i></a>
+    </article>
+  </div>
+</section>
+
+{% include "en/partials/cta.html" %}
+{% endblock %}

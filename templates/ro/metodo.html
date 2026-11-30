@@ -1,0 +1,87 @@
+{% extends "ro/base.html" %}
+
+{% block title %}Metoda: cum funcționează penetration testing-ul cu AI · CORE829 Cyber{% endblock %}
+{% block description %}Cerere, autorizare, atac controlat cu agenți AI, raport cu dovezi și retest. Cum lucrăm, de ce avem nevoie de la tine și ce primești în fiecare etapă.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "Metodă" %}
+{% let title = "Cinci etape." %}
+{% let accent = "Nicio surpriză." %}
+{% let lead = "Un proces clar de la început până la sfârșit: știi mereu ce facem, de ce avem nevoie de la tine și ce vei primi." %}
+{% include "ro/partials/page_head.html" %}
+
+<section class="section section--tight how" aria-labelledby="steps-title">
+  <div class="wrap"><h2 class="sr-only" id="steps-title">Etapele pe scurt</h2>{% include "ro/partials/steps.html" %}</div>
+</section>
+
+<section class="section" aria-labelledby="phases-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// Etapă cu etapă</p>
+      <h2 class="display reveal" id="phases-title">Ce se întâmplă<br><span class="accent">și de ce avem nevoie de la tine.</span></h2>
+    </div>
+    <ol class="phases">
+      <li class="phase reveal">
+        <span class="phase__n mono">01</span>
+        <div><h3>Cerere și perimetru</h3><p>Completezi formularul sau ne scrii. Analizăm sistemul din exterior, fără să-l atingem, și îți propunem ce să testăm, în ce mod și în cât timp.</p></div>
+        <dl class="phase__meta mono"><div><dt>De la tine</dt><dd>Adresa sistemului și obiectivele</dd></div><div><dt>Primești</dt><dd>Perimetru și ofertă</dd></div></dl>
+      </li>
+      <li class="phase reveal">
+        <span class="phase__n mono">02</span>
+        <div><h3>Autorizare și verificare</h3><p>Semnezi contractul de mandat cu perimetrul, intervalele orare și excluderile, plus un acord de confidențialitate. Verificăm că domeniul este al tău printr-o înregistrare DNS sau un fișier pe server.</p></div>
+        <dl class="phase__meta mono"><div><dt>De la tine</dt><dd>Semnătura și verificarea domeniului</dd></div><div><dt>Primești</dt><dd>Data de început confirmată</dd></div></dl>
+      </li>
+      <li class="phase reveal">
+        <span class="phase__n mono">03</span>
+        <div><h3>Atac controlat</h3><p>Agenții AI cartografiază suprafața de atac și lucrează în paralel, fiecare cu specialitatea lui. Își transmit descoperirile și încearcă să înlănțuie breșele, așa cum ar face un atacator real, mereu în perimetrul semnat.</p></div>
+        <dl class="phase__meta mono"><div><dt>De la tine</dt><dd>Utilizatori de test, dacă sunt prevăzuți</dd></div><div><dt>Primești</dt><dd>Anunț imediat dacă găsim o breșă critică</dd></div></dl>
+      </li>
+      <li class="phase reveal">
+        <span class="phase__n mono">04</span>
+        <div><h3>Validare și raport</h3><p>O vulnerabilitate intră în raport doar dacă agenții reușesc să o exploateze cu adevărat. Echipa CORE829 revizuiește fiecare rezultat, elimină alarmele false și scrie prioritățile și corecturile.</p></div>
+        <dl class="phase__meta mono"><div><dt>De la tine</dt><dd>O oră pentru apelul de prezentare</dd></div><div><dt>Primești</dt><dd>Raport tehnic și sinteză pentru management</dd></div></dl>
+      </li>
+      <li class="phase reveal">
+        <span class="phase__n mono">05</span>
+        <div><h3>Corectură și retest</h3><p>Dezvoltatorii tăi aplică corecturile, și cu sprijinul nostru. Apoi repetăm aceleași atacuri și atestăm în raport care breșe sunt închise.</p></div>
+        <dl class="phase__meta mono"><div><dt>De la tine</dt><dd>Corecturile aplicate</dd></div><div><dt>Primești</dt><dd>Atestarea retestului</dd></div></dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="agents-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// Echipa</p>
+      <h2 class="display reveal" id="agents-title">Agenți specializați.<br><span class="accent">Coordonare umană.</span></h2>
+      <p class="section__lead reveal">Fiecare agent are o sarcină precisă și instrumentele lui: proxy pentru interceptarea traficului, browser automatizat, terminal și un mediu izolat pentru scrierea dovezilor de exploatare.</p>
+    </div>
+    <div class="agents" data-stagger>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">RECON</p><h3>Recunoaștere</h3><p>Cartografiază pagini, endpoint-uri, parametri, tehnologii și subdomenii: tot ce poate fi atacat.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">INJ</p><h3>Injecții</h3><p>Încearcă SQL, NoSQL, comenzi de sistem și template-uri pe fiecare input care ajunge la server.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">ACL</p><h3>Controlul accesului</h3><p>Caută date ale altor utilizatori, privilegii care pot fi obținute și funcții restricționate accesibile.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">XSS</p><h3>Partea de client</h3><p>Folosește un browser real pentru a verifica XSS, CSRF și clickjacking așa cum le-ar trăi un client al tău.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">LOGIC</p><h3>Logica de business</h3><p>Analizează funcționarea serviciului tău: coș, cupoane, plăți, pași obligatorii.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">API</p><h3>API</h3><p>Citește specificații OpenAPI și colecții Postman și testează autentificarea, câmpurile protejate și limitele.</p></article>
+      <article class="agent card reveal" data-spotlight><p class="agent__id mono">PoC</p><h3>Validare</h3><p>Reproduce fiecare descoperire cu o dovadă de exploatare funcțională. Fără dovadă, nu intră în raport.</p></article>
+      <article class="agent card reveal agent--human" data-spotlight><p class="agent__id mono">CORE829</p><h3>Revizuire umană</h3><p>Echipa verifică fiecare rezultat, evaluează impactul real asupra afacerii tale și semnează raportul.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="std-title">
+  <div class="wrap">
+    <div class="standards reveal">
+      <h2 class="mono" id="std-title">Referințe</h2>
+      <ul>
+        <li><b>OWASP Top 10</b><span>Cele zece categorii de risc cele mai răspândite în aplicațiile web</span></li>
+        <li><b>OWASP WSTG</b><span>Ghidul de referință pentru testele de securitate web</span></li>
+        <li><b>CVSS</b><span>Standardul internațional pentru măsurarea gravității unei vulnerabilități</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% include "ro/partials/cta.html" %}
+{% endblock %}

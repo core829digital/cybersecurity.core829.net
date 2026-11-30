@@ -1,0 +1,86 @@
+<form class="form card reveal" data-request-form action="/api/richieste" method="post" novalidate>
+  <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
+  <div class="form__grid">
+    <div class="field">
+      <label for="f-nome">Vor- und Nachname <abbr title="Pflichtfeld">*</abbr></label>
+      <input id="f-nome" name="nome" autocomplete="name" required maxlength="120">
+      <p class="field__err" id="e-nome" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-azienda">Unternehmen <abbr title="Pflichtfeld">*</abbr></label>
+      <input id="f-azienda" name="azienda" autocomplete="organization" required maxlength="160">
+      <p class="field__err" id="e-azienda" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-email">Geschäftliche E-Mail <abbr title="Pflichtfeld">*</abbr></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
+      <p class="field__err" id="e-email" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-telefono">Telefon</label>
+      <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+      <p class="field__err" id="e-telefono" role="alert"></p>
+    </div>
+    <div class="field field--full">
+      <label for="f-target">Zu testende Website oder App <abbr title="Pflichtfeld">*</abbr></label>
+      <input id="f-target" name="target" type="text" inputmode="url" autocomplete="url" placeholder="www.ihreseite.de" required maxlength="300">
+      <p class="field__err" id="e-target" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-tipo">Art des Systems <abbr title="Pflichtfeld">*</abbr></label>
+      <div class="select">
+        <select id="f-tipo" name="tipo" required>
+          <option value="" selected disabled>Auswählen…</option>
+          {% for (k, label) in c.target_types %}<option value="{{ k }}">{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <p class="field__err" id="e-tipo" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-servizio">Gewünschte Leistung</label>
+      <div class="select">
+        <select id="f-servizio" name="servizio">
+          {% for (k, label) in c.services %}<option value="{{ k }}">{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <p class="field__err" id="e-servizio" role="alert"></p>
+    </div>
+    <div class="field field--full">
+      <label for="f-messaggio">Was beunruhigt Sie am meisten?</label>
+      <textarea id="f-messaggio" name="messaggio" rows="4" maxlength="2000" placeholder="Z. B. wir haben gerade den Checkout neu gebaut, wir verarbeiten Patientendaten, wir müssen uns auf NIS2 vorbereiten…"></textarea>
+    </div>
+    <div class="field field--hp" aria-hidden="true">
+      <label for="f-fax">Fax</label>
+      <input id="f-fax" name="fax" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="field field--full">
+      <label class="check">
+        <input type="checkbox" name="autorizzazione" id="f-autorizzazione" required>
+        <span>Ich erkläre, dass ich Inhaber des angegebenen Systems bin oder vom Inhaber ermächtigt wurde, den Test anzufragen. Mir ist bekannt, dass kein Test vor Unterzeichnung der schriftlichen Beauftragung beginnt. <abbr title="Pflichtfeld">*</abbr></span>
+      </label>
+      <p class="field__err" id="e-autorizzazione" role="alert"></p>
+    </div>
+    <div class="field field--full">
+      <label class="check">
+        <input type="checkbox" name="privacy" id="f-privacy" required>
+        <span>Ich habe die <a href="/de/privacy" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und willige in die Verarbeitung meiner Daten zur Kontaktaufnahme ein. <abbr title="Pflichtfeld">*</abbr></span>
+      </label>
+      <p class="field__err" id="e-privacy" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="form__foot">
+    <button class="btn btn--primary btn--block" type="submit" data-submit>
+      <span data-submit-label>Anfrage senden</span><i class="btn__arrow" aria-hidden="true">→</i>
+    </button>
+    <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+    <noscript><p class="form__status is-error">Für das Formular wird JavaScript benötigt. Alternativ schreiben Sie uns an <a href="mailto:hello@core829.net">hello@core829.net</a>.</p></noscript>
+  </div>
+
+  <div class="form__done" data-form-done hidden tabindex="-1">
+    <div class="form__done-mark">{% include "partials/mark.html" %}</div>
+    <p class="label mono">// ANFRAGE EINGEGANGEN</p>
+    <h3>Erhalten. Wir kümmern uns darum.</h3>
+    <p>Das CORE829-Team meldet sich unter der angegebenen E-Mail-Adresse, um Umfang, Beauftragung und Angebot festzulegen.</p>
+  </div>
+</form>

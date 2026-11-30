@@ -1,0 +1,205 @@
+{% extends "ro/base.html" %}
+
+{% block title %}Penetration testing cu AI pentru site-uri și aplicații web · CORE829 Cyber{% endblock %}
+{% block description %}Penetration testing pentru site-ul, magazinul online, aplicația web sau API-ul tău, cu agenți AI: fiecare vulnerabilitate demonstrată cu o dovadă reală, gravitate CVSS și corectură. Doar cu autorizare scrisă. Date în UE.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block jsonld %},
+      {
+        "@type": "Service",
+        "name": "Penetration testing cu AI",
+        "serviceType": "Penetration testing",
+        "url": "{{ c.site_url }}/ro",
+        "provider": { "@id": "{{ c.co.main_site }}/#org" },
+        "areaServed": "EU",
+        "offers": [{% for p in c.plans %}
+          { "@type": "Offer", "name": "{{ p.name }}", "price": "{{ p.price_value() }}", "priceCurrency": "EUR", "url": "{{ c.site_url }}/ro/prezzi" }{% if !loop.last %},{% endif %}{% endfor %}
+        ]
+      }
+{% endblock %}
+
+{% block main %}
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas class="hero__canvas" data-constellation aria-hidden="true"></canvas>
+  <div class="hero__floor" aria-hidden="true"><div class="hero__grid"></div></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <p class="hud reveal">
+        <span class="hud__dot" aria-hidden="true"></span>
+        <span>CYBER://CORE829</span><span class="hud__sep" aria-hidden="true">/</span>
+        <span>ORA LOCALĂ <time data-clock>--:--</time></span><span class="hud__sep" aria-hidden="true">/</span>
+        <span class="hud__ok">AGENȚI PREGĂTIȚI</span>
+      </p>
+      <h1 class="hero__title" id="hero-title" data-scramble>
+        Îți atacăm&nbsp;site-ul.<br><span class="accent">Înainte să o facă&nbsp;altcineva.</span>
+      </h1>
+      <p class="hero__lead reveal">
+        Penetration testing cu <strong>agenți AI</strong> care se comportă ca atacatori reali:
+        găsesc vulnerabilitățile site-ului sau ale aplicației tale, <strong>le demonstrează cu o dovadă reală</strong>
+        și îți spun cum să le închizi. Supervizați de echipa <strong>CORE829</strong>.
+      </p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--primary" href="/ro/contatti#richiesta" data-magnetic><span>Solicită un test</span><i class="btn__arrow" aria-hidden="true">→</i></a>
+        <a class="btn btn--ghost" href="/ro/metodo"><span>Cum funcționează</span></a>
+      </div>
+      <ul class="hero__trust mono reveal" aria-label="Garanții">
+        <li>Doar cu autorizare scrisă</li>
+        <li>Fiecare vulnerabilitate demonstrată</li>
+        <li>Raport clar și aplicabil</li>
+        <li>Date în UE</li>
+      </ul>
+    </div>
+
+    <div class="hero__demo reveal">
+      <div class="demo-frame">
+        <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
+        {% include "ro/partials/console.html" %}
+      </div>
+      <div class="chip chip--a mono" aria-hidden="true"><b>6</b> agenți în paralel</div>
+      <div class="chip chip--b mono" aria-hidden="true"><b>CVSS 9.1</b> critică</div>
+      <div class="chip chip--c mono" aria-hidden="true"><b>✓</b> dovadă verificată</div>
+    </div>
+  </div>
+
+  <a class="hero__scroll mono" href="#valore" aria-label="Derulează la secțiunea următoare"><span>SCROLL</span><i aria-hidden="true"></i></a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {% for _ in 0..2 %}
+    <span>SQL injection</span><i>{% include "partials/mark.html" %}</i>
+    <span>XSS</span><i>{% include "partials/mark.html" %}</i>
+    <span>IDOR</span><i>{% include "partials/mark.html" %}</i>
+    <span>SSRF</span><i>{% include "partials/mark.html" %}</i>
+    <span>Ocolirea login-ului</span><i>{% include "partials/mark.html" %}</i>
+    <span>Atacuri JWT</span><i>{% include "partials/mark.html" %}</i>
+    <span>Logică de business</span><i>{% include "partials/mark.html" %}</i>
+    <span>Execuție de cod la distanță</span><i>{% include "partials/mark.html" %}</i>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="section value" id="valore" aria-labelledby="value-title">
+  <div class="wrap">
+    <p class="label mono reveal" data-scramble>// 01 — Problema</p>
+    <h2 class="display reveal" id="value-title">
+      Site-ul tău este deja testat în fiecare zi. Doar că <span class="strike">o faci tu</span> <span class="accent">nu o faci tu</span>.
+    </h2>
+    <p class="section__lead reveal">Boții și atacatorii scanează internetul fără oprire, în căutarea unei breșe de exploatat. Un penetration test îți arată site-ul prin ochii lor, dar cu permisiunea ta și în avantajul tău.</p>
+    <div class="stats" data-stagger>
+      <article class="stat card reveal" data-spotlight>
+        <p class="stat__num"><span data-count="10">10</span><small>/10</small></p>
+        <h3>Categorii OWASP Top 10</h3>
+        <p>Cele zece familii de risc cele mai răspândite în aplicațiile web, plus logica de business pe care scannerele nu o văd.</p>
+      </article>
+      <article class="stat card reveal" data-spotlight>
+        <p class="stat__num"><span data-count="100">100</span><small>%</small></p>
+        <h3>Vulnerabilități demonstrate</h3>
+        <p>Fiecare problemă semnalată vine cu dovada de exploatare și pașii pentru a o reproduce. Fără alarme teoretice.</p>
+      </article>
+      <article class="stat card reveal" data-spotlight>
+        <p class="stat__num"><span data-count="0">0</span><small>excepții</small></p>
+        <h3>Teste fără autorizare</h3>
+        <p>Nu atingem niciun sistem fără semnătura titularului și verificarea domeniului. Niciodată.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICII -->
+<section class="section" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="label mono reveal" data-scramble>// 02 — Servicii</p>
+        <h2 class="display reveal" id="svc-title">Trei moduri de a fi<br><span class="accent">în siguranță.</span></h2>
+      </div>
+      <a class="link-arrow mono reveal" href="/ro/servizi">Toate serviciile <i aria-hidden="true">→</i></a>
+    </div>
+    <div class="svc-grid" data-stagger>
+      {% for p in c.plans %}
+      <a class="svc card reveal{% if p.featured %} svc--featured{% endif %}" href="/ro/servizi#{{ p.id }}" data-spotlight>
+        <span class="svc__idx mono">0{{ loop.index }}</span>
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.audience }}</p>
+        <p class="svc__price mono">de la <b>{{ p.price }} €</b> {{ p.unit }}</p>
+        <span class="svc__go mono" aria-hidden="true">Descoperă →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- METODĂ -->
+<section class="section how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="label mono reveal" data-scramble>// 03 — Metodă</p>
+        <h2 class="display reveal" id="how-title">Tu faci o cerere.<br><span class="accent">Noi atacăm. Cu permisiunea ta.</span></h2>
+      </div>
+      <a class="link-arrow mono reveal" href="/ro/metodo">Metoda în detaliu <i aria-hidden="true">→</i></a>
+    </div>
+    {% include "ro/partials/steps.html" %}
+  </div>
+</section>
+
+<!-- CE GĂSEȘTE -->
+<section class="section" aria-labelledby="finds-title">
+  <div class="wrap">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="label mono reveal" data-scramble>// 04 — Ce găsește</p>
+        <h2 class="display reveal" id="finds-title">Breșele pe care un atacator<br><span class="accent">le folosește cu adevărat.</span></h2>
+      </div>
+      <a class="link-arrow mono reveal" href="/ro/vulnerabilita">Toate categoriile <i aria-hidden="true">→</i></a>
+    </div>
+    <ul class="tagcloud" data-stagger>
+      <li class="reveal"><b>ACL</b> Datele altor utilizatori accesibile</li>
+      <li class="reveal"><b>INJ</b> SQL și NoSQL injection</li>
+      <li class="reveal"><b>XSS</b> Scripturi executate în browserul clienților</li>
+      <li class="reveal"><b>LOGIC</b> Prețuri și cupoane manipulabile</li>
+      <li class="reveal"><b>AUTH</b> Login și token-uri care pot fi ocolite</li>
+      <li class="reveal"><b>SSRF</b> Serverul folosit împotriva lui însuși</li>
+      <li class="reveal"><b>API</b> Endpoint-uri fără protecție</li>
+      <li class="reveal"><b>CONFIG</b> Servicii expuse din greșeală</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RAPORT + REGULI -->
+<section class="section" aria-labelledby="proof-title">
+  <div class="wrap duo">
+    <article class="card duo__card reveal" data-spotlight>
+      <p class="card__kicker mono">// 05 — Raportul</p>
+      <h2 class="duo__title" id="proof-title">Dovezi, priorități și soluții.</h2>
+      <div class="finding finding--static finding--compact">
+        <div class="finding__top"><span class="sev-pill sev-pill--crit mono">CRITICĂ · CVSS 9.1</span><span class="mono finding__id">VULN-003</span></div>
+        <h3>Prețul din coș poate fi modificat din browser</h3>
+        <pre class="finding__poc mono">POST /api/cos/confirma
+{ "produs": 4471, <mark>"pret": 0.01</mark> }
+→ 200 OK · comandă creată la 0,01 €</pre>
+      </div>
+      <a class="link-arrow mono" href="/ro/report">Cum arată raportul <i aria-hidden="true">→</i></a>
+    </article>
+    <article class="card duo__card reveal" data-spotlight>
+      <p class="card__kicker mono">// 06 — Reguli de angajare</p>
+      <h2 class="duo__title">Hackeri, da. Infractori, niciodată.</h2>
+      <ul class="checks checks--compact">
+        <li><b>Autorizare scrisă</b> semnată de titular, întotdeauna.</li>
+        <li><b>Domeniu verificat</b> prin înregistrare DNS sau fișier pe server.</li>
+        <li><b>Teste nedistructive</b>, în orele pe care le alegi tu.</li>
+        <li><b>Confidențialitate</b>: acord semnat și rapoarte criptate.</li>
+      </ul>
+      <a class="link-arrow mono" href="/ro/conformita">Conformitate, GDPR și NIS2 <i aria-hidden="true">→</i></a>
+    </article>
+  </div>
+</section>
+
+{% include "ro/partials/cta.html" %}
+{% endblock %}

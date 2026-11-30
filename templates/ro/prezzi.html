@@ -1,0 +1,84 @@
+{% extends "ro/base.html" %}
+
+{% block title %}Prețuri penetration testing · CORE829 Cyber{% endblock %}
+{% block description %}Prețuri clare în euro: Check-up de la {{ c.plans[0].price }} €, Pentest complet de la {{ c.plans[1].price }} €, Protecție continuă de la {{ c.plans[2].price }} € pe lună. Enterprise personalizat. Fără TVA.{% endblock %}
+
+{% block main %}
+{% let eyebrow = "Prețuri" %}
+{% let title = "Costul unui test." %}
+{% let accent = "Nu cel al unui atac." %}
+{% let lead = "Prețuri clare în euro. Oferta finală depinde de perimetru și ți-o confirmăm în scris înainte de a începe." %}
+{% include "ro/partials/page_head.html" %}
+
+<section class="section section--tight pricing" aria-label="Listă de prețuri">
+  <div class="wrap">
+    <div class="plans plans--3" data-stagger>
+      {% for p in c.plans %}
+      <article class="plan card reveal{% if p.featured %} plan--featured{% endif %}" data-spotlight>
+        {% if p.featured %}<p class="plan__badge mono">Cel mai solicitat</p>{% endif %}
+        <h2 class="plan__name mono">{{ p.name }}</h2>
+        <p class="plan__for">{{ p.audience }}</p>
+        <p class="plan__price">
+          <span class="plan__from mono">de la</span>
+          <span class="plan__num">{{ p.price }}</span><span class="plan__cur">€</span>
+          <span class="plan__per">{{ p.unit }}</span>
+        </p>
+        <p class="plan__note mono">Fără TVA</p>
+        <ul class="plan__list">
+          {% for f in p.features %}<li>{{ f }}</li>{% endfor %}
+        </ul>
+        <a class="btn {% if p.featured %}btn--primary{% else %}btn--line{% endif %} btn--block" href="/ro/contatti?servizio={{ p.id }}#richiesta"><span>Solicită {{ p.name }}</span></a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="enterprise card reveal" data-spotlight>
+      <div>
+        <h2 class="mono">Enterprise</h2>
+        <p>Mai multe aplicații, revizuirea codului sursă, suport pentru conformitatea NIS2, teste programate pe parcursul anului și contract personalizat.</p>
+      </div>
+      <p class="enterprise__price"><b>personalizat</b></p>
+      <a class="btn btn--line" href="/ro/contatti?servizio=enterprise#richiesta"><span>Hai să vorbim</span></a>
+    </div>
+
+    <ul class="pricing__notes mono reveal">
+      <li>Autorizarea și verificarea domeniului incluse</li>
+      <li>Raport clar și aplicabil</li>
+      <li>Livrare criptată</li>
+      <li>Apel de prezentare a rezultatelor</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="factors-title">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="label mono reveal" data-scramble>// Ce influențează prețul</p>
+      <h2 class="display reveal" id="factors-title">Plătești perimetrul.<br><span class="accent">Nu orele.</span></h2>
+    </div>
+    <div class="factors" data-stagger>
+      <div class="factor reveal"><span class="mono">01</span><h3>Dimensiune</h3><p>Numărul de pagini, funcții și endpoint-uri de testat.</p></div>
+      <div class="factor reveal"><span class="mono">02</span><h3>Roluri de utilizator</h3><p>Fiecare rol cu permisiuni diferite se testează separat.</p></div>
+      <div class="factor reveal"><span class="mono">03</span><h3>Mod</h3><p>Din exterior, cu login sau cu acces la codul sursă.</p></div>
+      <div class="factor reveal"><span class="mono">04</span><h3>Constrângeri</h3><p>Intervale orare restrânse sau medii de test dedicate.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="pfaq-title">
+  <div class="wrap faq__grid faq">
+    <div>
+      <p class="label mono reveal">// Întrebări despre prețuri</p>
+      <h2 class="display display--sm reveal" id="pfaq-title">Clar<br><span class="accent">înainte să semnezi.</span></h2>
+    </div>
+    <div class="faq__list">
+      <details class="reveal"><summary>Se poate schimba prețul în timpul testului?</summary><div><p>Nu. Oferta semnată este definitivă pentru perimetrul stabilit. Dacă în timpul testului apar părți noi de analizat, ți le propunem înainte și decizi tu.</p></div></details>
+      <details class="reveal"><summary>Retestul este inclus?</summary><div><p>În Pentestul complet da, un retest gratuit după corecturi. Pentru Check-up retestul poate fi adăugat în ofertă.</p></div></details>
+      <details class="reveal"><summary>Cum se face plata?</summary><div><p>Prin transfer bancar pe baza facturii emise de {{ c.co.legal_name }}. Condițiile sunt indicate în ofertă.</p></div></details>
+      <details class="reveal"><summary>Aveți prețuri pentru agenții?</summary><div><p>Da, prin programul de parteneriat. Scrie la <a href="mailto:partnerships@core829.net">partnerships@core829.net</a> sau mergi la <a href="/ro/servizi#partner">Servicii</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
+{% include "ro/partials/cta.html" %}
+{% endblock %}

@@ -1,0 +1,86 @@
+<form class="form card reveal" data-request-form action="/api/richieste" method="post" novalidate>
+  <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
+  <div class="form__grid">
+    <div class="field">
+      <label for="f-nome">Full name <abbr title="required">*</abbr></label>
+      <input id="f-nome" name="nome" autocomplete="name" required maxlength="120">
+      <p class="field__err" id="e-nome" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-azienda">Company <abbr title="required">*</abbr></label>
+      <input id="f-azienda" name="azienda" autocomplete="organization" required maxlength="160">
+      <p class="field__err" id="e-azienda" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-email">Business email <abbr title="required">*</abbr></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
+      <p class="field__err" id="e-email" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-telefono">Phone</label>
+      <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+      <p class="field__err" id="e-telefono" role="alert"></p>
+    </div>
+    <div class="field field--full">
+      <label for="f-target">Website or app to test <abbr title="required">*</abbr></label>
+      <input id="f-target" name="target" type="text" inputmode="url" autocomplete="url" placeholder="www.yoursite.com" required maxlength="300">
+      <p class="field__err" id="e-target" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-tipo">Type of system <abbr title="required">*</abbr></label>
+      <div class="select">
+        <select id="f-tipo" name="tipo" required>
+          <option value="" selected disabled>Select…</option>
+          {% for (k, label) in c.target_types %}<option value="{{ k }}">{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <p class="field__err" id="e-tipo" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-servizio">Service of interest</label>
+      <div class="select">
+        <select id="f-servizio" name="servizio">
+          {% for (k, label) in c.services %}<option value="{{ k }}">{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <p class="field__err" id="e-servizio" role="alert"></p>
+    </div>
+    <div class="field field--full">
+      <label for="f-messaggio">What worries you most?</label>
+      <textarea id="f-messaggio" name="messaggio" rows="4" maxlength="2000" placeholder="E.g. we have just rebuilt the checkout, we handle patient data, we need to prepare for NIS2…"></textarea>
+    </div>
+    <div class="field field--hp" aria-hidden="true">
+      <label for="f-fax">Fax</label>
+      <input id="f-fax" name="fax" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="field field--full">
+      <label class="check">
+        <input type="checkbox" name="autorizzazione" id="f-autorizzazione" required>
+        <span>I declare that I own the system indicated or am authorised by its owner to request the test. I understand that no test will start before the written authorisation is signed. <abbr title="required">*</abbr></span>
+      </label>
+      <p class="field__err" id="e-autorizzazione" role="alert"></p>
+    </div>
+    <div class="field field--full">
+      <label class="check">
+        <input type="checkbox" name="privacy" id="f-privacy" required>
+        <span>I have read the <a href="/en/privacy" target="_blank" rel="noopener">privacy notice</a> and agree to the processing of my data so that you can contact me. <abbr title="required">*</abbr></span>
+      </label>
+      <p class="field__err" id="e-privacy" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="form__foot">
+    <button class="btn btn--primary btn--block" type="submit" data-submit>
+      <span data-submit-label>Send request</span><i class="btn__arrow" aria-hidden="true">→</i>
+    </button>
+    <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+    <noscript><p class="form__status is-error">The form needs JavaScript. Alternatively, email us at <a href="mailto:hello@core829.net">hello@core829.net</a>.</p></noscript>
+  </div>
+
+  <div class="form__done" data-form-done hidden tabindex="-1">
+    <div class="form__done-mark">{% include "partials/mark.html" %}</div>
+    <p class="label mono">// REQUEST RECEIVED</p>
+    <h3>Received. We will take it from here.</h3>
+    <p>The CORE829 team will contact you at the email address you provided to define scope, authorisation and quote.</p>
+  </div>
+</form>
