@@ -1000,6 +1000,19 @@ html.lenis { scroll-behavior: auto; }
 }
 
 /* ==========================================================================
+   LINGUE CON PAROLE LUNGHE (tedesco, rumeno): sillabazione e niente schede più larghe dello schermo
+   ========================================================================== */
+.plans > *, .svc-grid > *, .stats > *, .agents > *, .vulns > *, .laws > *, .values > *, .factors > *, .channels > *, .people > * { min-width: 0; }
+:lang(de) :is(h1, h2, h3, p, li, dd, dt, summary, small),
+:lang(ro) :is(h1, h2, h3, p, li, dd, dt, summary, small) { hyphens: auto; overflow-wrap: break-word; }
+/* voci del menu sempre su una riga (con il selettore lingua lo spazio è più stretto) */
+@media (min-width: 1181px) {
+  .nav__links a:not(.btn) { white-space: nowrap; }
+  /* spazio tra le voci un po' più stretto: con il selettore lingua la barra sta anche in rumeno e tedesco */
+  .nav__links { gap: clamp(14px, 1.5vw, 26px); }
+}
+
+/* ==========================================================================
    SITO MULTIPAGINA — intestazioni, componenti delle pagine interne
    ========================================================================== */
 

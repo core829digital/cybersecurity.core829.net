@@ -62,6 +62,26 @@ Dominio: nel progetto Vercel aggiungere `cyber.core829.net`, poi nel DNS di core
 
 Il server Rust con Docker resta valido per un hosting con server proprio.
 
+## Lingue
+
+Italiano su `/` (lingua di riferimento), inglese su `/en`, rumeno su `/ro`, tedesco su `/de`, con gli stessi
+indirizzi di pagina (`/en/prezzi`, `/de/contatti`…). Selettore lingua nell'header, nel menu mobile e nel footer;
+`hreflang` in ogni pagina e sitemap con le alternative.
+
+- Testi di pagina: `templates/<lingua>/` (pagine, `base.html` e parziali). **Una modifica di struttura va ripetuta
+  nelle quattro cartelle.** `templates/partials/mark.html` (logo) è condiviso.
+- Dati per lingua (menu, listino, FAQ, opzioni del modulo, contatti): `src/i18n/` (`mod.rs` = italiano, `en.rs`, `ro.rs`, `de.rs`).
+  Le chiavi (id dei piani, valori del modulo) sono uguali in tutte le lingue.
+- Testi del JavaScript (console dimostrativa, terminale, messaggi del modulo): dizionari `L({ it, en, ro, de })` in `assets/js/`.
+- Messaggi del server per lingua: `api/richieste.js` (Vercel) e `src/requests.rs` (server Rust); la lingua arriva al portale.
+- Le traduzioni vanno rilette da un madrelingua prima di campagne mirate. Le pagine privacy tradotte dichiarano che prevale l'italiano.
+
+## Scorrimento fluido
+
+Lenis 1.3.29 (MIT) incorporato in `assets/js/01-lenis.js`, senza risorse esterne (CSP invariata). Si disattiva con
+`prefers-reduced-motion`; sul touch resta lo scorrimento nativo. Nota: nel file è stata tolta una riga
+(`globalThis.Lenis.prototype=…`) che in un modulo ES bloccava tutto lo script.
+
 ## Pagine
 
 `/` · `/servizi` · `/metodo` · `/vulnerabilita` · `/report` · `/prezzi` · `/conformita` · `/faq` · `/chi-siamo` · `/contatti` · `/privacy` (+ 404, `sitemap.xml`, `robots.txt`).
